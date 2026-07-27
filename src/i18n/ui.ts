@@ -77,11 +77,11 @@ const zh = {
     tagline: "小软件，认真做",
     wordmarkAria: "AI Naive",
     manifesto:
-      "AI Naive，不是 AI Native，少了 T —— 代表 Technology 的 T。没有大公司的那种 Technology，也不会讲宏大叙事，不会做路演幻灯片，只是一个普通开发者，借助 AI 编程，安安静静地做出一些无用而有趣的东西。",
+      "AI Naive，请注意不是 AI Native，中间少了 T —— 技术(Technology)。这里没有大公司的技术，不讲宏大叙事，不做路演幻灯片，只是一个普通开发者，借助 AI 编程，安安静静地做出一些无用而有趣的东西。",
   },
   shelf: {
     heading: "架上",
-    lede: "这里的软件可能有用，也可能无用，但一定要有趣，等待品味相投的你来发现。",
+    lede: "这些软件可能有用，也可能无用，但一定要有趣，等待品味相投的你来发现。",
     colophon: "更多在路上。",
   },
   appLinks: {

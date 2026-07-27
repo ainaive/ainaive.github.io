@@ -1,8 +1,8 @@
 name: Janus
 order: 3
 tagline:
-  en: "Minimal beats complete."
-  zh: "够用，胜过全能。"
+  en: "The good-enough CI/CD tool."
+  zh: "够用就行的 CI/CD 工具。"
 description:
   en: >-
     A self-hosted CI/CD service in one dependency-free Go binary: pipelines
@@ -10,7 +10,7 @@ description:
     scheduler, a dashboard.
   zh: >-
     装在单个无依赖 Go 二进制里的自托管 CI/CD：流水线以宿主机进程直接运行 ——
-    不要容器，也没有繁文缛节；一个 webhook，一个调度器，一个看板。
+    不要容器，极简执行；一个 webhook，一个调度器，一个看板。
 meta:
   en: [Single Go binary, Open source · MIT, No containers]
   zh: [单个 Go 二进制, 开源 · MIT, 无需容器]

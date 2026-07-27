@@ -1,15 +1,15 @@
 name: Mercury
 order: 5
 tagline:
-  en: "Start with the exam. End with the career."
-  zh: "考试为始，职场为终。"
+  en: "The AI English tutor that knows you."
+  zh: "最懂你的 AI 英语私教。"
 description:
   en: >-
-    An English-learning app for Chinese-speaking professionals: TOEIC and
-    IELTS prep on the way in, practical business English for the long haul —
-    with AI-graded writing and speaking, and timed mock exams.
+    An English-learning app for Chinese-speaking professionals: from TOEIC
+    and IELTS prep to practical business English — with AI-graded writing
+    and speaking, and timed mock exams.
   zh: >-
-    为中文母语职场人做的英语学习应用：以托业、雅思备考入门，以实用商务英语立身
+    为中文母语职场人做的英语学习应用：从托业、雅思备考，到实用商务英语
     —— AI 批改写作与口语，还有全真计时模考。
 meta:
   en: [Web app, Six study modes, AI-graded writing & speaking]

@@ -1,19 +1,20 @@
-name: Roma
+name: Roma (babuban.com)
 order: 6
 tagline:
-  en: "A curated home for black-and-white cinema."
-  zh: "黑白电影的策展之地。"
+  en: "A curated home for classic cinema."
+  zh: "经典电影的策展之地。"
 description:
   en: >-
-    A curation-first cinematheque in the spirit of Criterion and MUBI —
-    curated lists, plus pages on films and directors, not an exhaustive
-    database. Its public face is 八部半 (Babuban).
+    Tired of bottomless movie databases? Come to 八部半 (Babuban,
+    babuban.com). Roma is the project name; the site is a curation-first
+    cinematheque in the spirit of Criterion and MUBI — curated lists, plus
+    pages on films and directors.
   zh: >-
-    承 Criterion 与 MUBI 之气的策展式电影馆 —— 精选片单，加上影片与导演专题，
-    而非一座巨细无遗的数据库。对外，它叫八部半（Babuban）。
+    看腻了豆瓣？那就来八部半(babuban.com)。Roma 是项目名，对外网站叫八部半，
+    一个承 Criterion 与 MUBI 之气的策展式电影馆 —— 精选片单，加上影片与导演专题。
 meta:
-  en: [Web app · Next.js, Curated lists & pages, Not a database]
-  zh: [网页应用 · Next.js, 精选片单与专题, 不是数据库]
+  en: [Web app · Next.js, Curated lists & pages]
+  zh: [网页应用 · Next.js, 精选片单与专题]
 accent:
   light: "#8B2E2E"
   dark: "#DD7A6A"
