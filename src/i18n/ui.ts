@@ -42,7 +42,7 @@ const en = {
   about: {
     heading: "About",
     body: [
-      "AI Naive is the maker’s mark of [hutusi](https://hutusi.com) — fun things, made with AI.",
+      "AI Naive is the maker’s mark of [hutusi](https://hutu.si) — fun things, made with AI.",
     ],
   },
   footer: {
@@ -50,7 +50,7 @@ const en = {
     sealAria: "AI Naive seal",
     links: {
       github: "GitHub",
-      blog: "hutusi.com",
+      home: "hutu.si",
     },
   },
   notFound: {
@@ -96,7 +96,7 @@ const zh = {
   about: {
     heading: "关于",
     body: [
-      "AI Naive 是 [hutusi](https://hutusi.com) 的工坊印记 —— 用 AI 做有趣的东西。",
+      "AI Naive 是 [hutusi](https://hutu.si) 的工坊印记 —— 用 AI 做有趣的东西。",
     ],
   },
   footer: {
@@ -104,7 +104,7 @@ const zh = {
     sealAria: "AI Naive 印章",
     links: {
       github: "GitHub",
-      blog: "hutusi.com",
+      home: "hutu.si",
     },
   },
   notFound: {
@@ -128,7 +128,7 @@ type UiShape = {
   footer: {
     line: string;
     sealAria: string;
-    links: { github: string; blog: string };
+    links: { github: string; home: string };
   };
   notFound: {
     title: string;
@@ -146,7 +146,7 @@ export const site = {
   name: "AI Naive",
   author: {
     github: "https://github.com/hutusi",
-    blog: "https://hutusi.com",
+    home: "https://hutu.si",
   },
 } as const;
 
