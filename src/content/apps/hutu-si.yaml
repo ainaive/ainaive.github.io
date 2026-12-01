@@ -1,0 +1,21 @@
+name: hutu.si
+order: 9
+tagline:
+  en: "A calling card, with an ink plum branch growing behind it."
+  zh: "一张名片，背后长出一枝墨梅。"
+description:
+  en: >-
+    The maker's homepage: a two-sided card, Chinese on the front and English
+    on the back. A magpie flies in to perch, petals fall when you brush a
+    blossom, and every visit grows a different branch.
+  zh: >-
+    作者的个人主页：一张能翻面的双语名片，正面中文，背面英文。喜鹊飞来落在枝头，碰一下花，花瓣就落下来；每次来，长出的都是不一样的一枝。
+meta:
+  en: [Personal homepage, Zero dependencies, Generative art · Canvas]
+  zh: [个人主页, 零依赖, 生成艺术 · Canvas]
+accent:
+  light: "#A63A2C"
+  dark: "#CC766C"
+links:
+  live: https://hutu.si
+  github: https://github.com/hutusi/hutu.si

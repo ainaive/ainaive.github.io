@@ -1,0 +1,22 @@
+name: Tiro
+order: 7
+tagline:
+  en: "A read-it-later pile that sorts itself."
+  zh: "一个会自己整理的稍后读。"
+description:
+  en: >-
+    Clip a page from Chrome and it lands as Markdown in your own GitHub repo.
+    An LLM summarizes, tags and translates it, and an Astro site publishes
+    the original and the translation side by side.
+  zh: >-
+    在 Chrome 里剪下网页，它会以 Markdown 存进你自己的 GitHub 仓库；LLM
+    替你摘要、打标签、译成中文，再由 Astro 站点把原文和译文并排发布。
+meta:
+  en: [Chrome extension · Astro, LLM summary & translation, Open source · MIT]
+  zh: [Chrome 扩展 · Astro, LLM 摘要与翻译, 开源 · MIT]
+accent:
+  light: "#8F2F2F"
+  dark: "#D4736C"
+links:
+  live: https://tiro.ainaive.com
+  github: https://github.com/hutusi/tiro
