@@ -6,11 +6,11 @@ tagline:
 description:
   en: >-
     A reader and gathering place for independent blogs. Every feed has a
-    specific person behind it, every post can sit beside its LLM
-    translation, and bloggers can claim their feed to see who reads them.
+    specific person behind it, posts can sit beside their LLM translation,
+    and bloggers can claim their feed to see how many people subscribe.
   zh: >-
-    独立博客的阅读器和聚集地：每个订阅源背后都是一个具体的人，每篇文章都能和
-    LLM 译文对照着读；博主认领自己的订阅源后，就能看到谁在读。
+    独立博客的阅读器和聚集地：每个订阅源背后都是一个具体的人，文章可以和
+    LLM 译文对照着读；博主认领自己的订阅源后，可以查看订阅人数。
 meta:
   en: [Web app, Side-by-side translation, Bloggers claim their feed]
   zh: [网页应用, 原文译文对照, 博主认领订阅源]
