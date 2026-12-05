@@ -147,6 +147,15 @@ const other = otherLocale(locale);
     display: none;
   }
 
+  /* Where light-dark() is unsupported the palette is pinned to light
+     (global.css), so a dark choice could be saved and announced as pressed
+     while nothing changes. Offer no toggle rather than one that lies. */
+  @supports not (color: light-dark(#000, #fff)) {
+    .theme-toggle {
+      display: none;
+    }
+  }
+
   /* the moon fills in while dark mode is on */
   .theme-toggle[aria-pressed="true"] path {
     fill: currentColor;
