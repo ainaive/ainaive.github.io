@@ -1,5 +1,9 @@
 name: Ovid
 order: 2
+kind:
+  en: "desktop app"
+  zh: "桌面应用"
+ghost: md
 tagline:
   en: "A quiet desktop home for Markdown."
   zh: "给 Markdown 一间安静的书房。"

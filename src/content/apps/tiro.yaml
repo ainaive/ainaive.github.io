@@ -1,5 +1,9 @@
 name: Tiro
 order: 7
+kind:
+  en: "extension"
+  zh: "Chrome 扩展"
+ghost: later
 tagline:
   en: "A read-it-later pile that sorts itself."
   zh: "一个会自己整理的稍后读。"

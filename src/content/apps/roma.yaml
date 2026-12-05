@@ -1,5 +1,9 @@
 name: Roma (babuban.com)
 order: 6
+kind:
+  en: "film site"
+  zh: "电影网站"
+ghost: cinema
 tagline:
   en: "A curated home for classic cinema."
   zh: "经典电影的策展之地。"

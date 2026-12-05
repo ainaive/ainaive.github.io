@@ -1,5 +1,9 @@
 name: Mercury
 order: 5
+kind:
+  en: "web app"
+  zh: "网页应用"
+ghost: english
 tagline:
   en: "The AI English tutor that knows you."
   zh: "最懂你的 AI 英语私教。"

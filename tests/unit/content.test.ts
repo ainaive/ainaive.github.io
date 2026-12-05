@@ -5,6 +5,8 @@ import { appSchema } from "../../src/lib/schema";
 const valid = {
   name: "Example",
   order: 1,
+  kind: { en: "web app", zh: "网页应用" },
+  ghost: "thing",
   tagline: { en: "A thing.", zh: "一个东西。" },
   description: { en: "It does a thing.", zh: "它做一件事。" },
   meta: { en: ["Web app", "Fast"], zh: ["网页应用", "很快"] },
@@ -41,6 +43,17 @@ describe("appSchema", () => {
     expect(result.success).toBe(false);
     if (!result.success) {
       expect(result.error.issues[0]?.message).toContain("4.5:1");
+    }
+  });
+
+  test("rejects a missing kind translation", () => {
+    const noZhKind = { ...valid, kind: { en: "web app" } };
+    expect(appSchema.safeParse(noZhKind).success).toBe(false);
+  });
+
+  test("rejects a ghost word that is too long or not lowercase Latin", () => {
+    for (const ghost of ["", "Garden", "toolongword", "花园"]) {
+      expect(appSchema.safeParse({ ...valid, ghost }).success).toBe(false);
     }
   });
 
