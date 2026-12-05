@@ -156,9 +156,17 @@ const other = otherLocale(locale);
     }
   }
 
-  /* the moon fills in while dark mode is on */
-  .theme-toggle[aria-pressed="true"] path {
+  /* The moon fills in while dark mode is on. It reads the theme itself, not
+     aria-pressed: the script only reaches the button once the page has
+     parsed, and the icon must be right from first paint. */
+  :root[data-theme="dark"] .theme-toggle path {
     fill: currentColor;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle path {
+      fill: currentColor;
+    }
   }
 
   .lang {
