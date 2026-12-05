@@ -2,7 +2,7 @@
 
 The storefront for **AI Naive**: "AI Native" with the T — the Technology — fallen out. An ordinary developer using AI tools to quietly ship one real thing after another. This repo is the static, bilingual (English / 简体中文) showcase that presents those apps.
 
-Built with Astro + strict TypeScript and hand-written CSS. Two runtime dependencies. The published site ships **zero client-side JavaScript**.
+Built with Astro + strict TypeScript and hand-written CSS. Two runtime dependencies. The published site ships **one tiny inline script** — it remembers the light/dark choice ([ADR 0004](docs/adr/0004-inline-theme-script.md)) — and no other client-side JavaScript.
 
 ## Quickstart
 
@@ -26,7 +26,7 @@ bun run verify    # the full quality gate — must be green before anything land
 
 - **App entries** — `src/content/apps/*.yaml`, one file per app. To add an app, read [docs/CONTENT.md](docs/CONTENT.md).
 - **All UI copy** — `src/i18n/ui.ts`, typed so English and Chinese cannot drift.
-- **The design system** — [docs/DESIGN.md](docs/DESIGN.md), the Paper & Seal brand book. It drives the CSS.
+- **The design system** — [docs/DESIGN.md](docs/DESIGN.md), the Fallen Pixel brand book. It drives the CSS.
 - **Decisions** — [docs/adr/](docs/adr/).
 
 ## Deploy

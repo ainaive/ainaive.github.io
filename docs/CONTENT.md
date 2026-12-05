@@ -7,6 +7,10 @@ One app = one YAML file in `src/content/apps/`. Copy an existing file and edit. 
 ```yaml
 name: Mercury # Latin product name; rendered with lang="en" on zh pages
 order: 1 # position on the shelf (1 = top)
+kind: # a short category label, shown above the name in mono
+  en: "web app"
+  zh: "网页应用"
+ghost: english # one short lowercase Latin word, drawn faintly behind the tile
 tagline:
   en: "Start with the exam. End with the career."
   zh: "考试为始，职场为终"
@@ -16,9 +20,6 @@ description:
 meta: # exactly the small facts worth knowing, 2–4 items
   en: [Web app, Six study modes, AI-graded writing & speaking]
   zh: [网页应用, 六种学习模式, AI 批改写作与口语]
-accent:
-  light: "#A93E26" # used on light paper #F7F3EB — must be ≥ 4.5:1
-  dark: "#E08063" # used on dark paper #201D18 — must be ≥ 4.5:1
 links:
   live: https://mercury.ainaive.com # optional
   github: https://github.com/hutusi/mercury # optional
@@ -27,9 +28,9 @@ links:
 Rules the build enforces:
 
 - Every localized field needs **both** `en` and `zh`, non-empty. There is no fallback; a missing translation fails the build.
-- Both accent values must hit **4.5:1** contrast against their paper background. If the app's real brand color fails on light paper, darken it until it passes and keep the true color for dark mode (see Monecraft in `docs/DESIGN.md`).
+- `ghost` is 1–8 lowercase Latin letters (or dots). It is decorative and never read aloud, and it's set in Doto, which has no CJK glyphs — so it stays Latin on both locales.
 
-Pick the accent from the app's own identity (its logo, its primary UI color) — never invent a new color for variety's sake.
+Apps don't carry colors: the whole site uses one accent (see `docs/DESIGN.md`). An app's identity on the shelf comes from its `kind` and ghost word — pick a ghost word that's the app's subject in one breath (`garden`, `cinema`, `voxel`), not its name.
 
 ## Editing UI copy
 
