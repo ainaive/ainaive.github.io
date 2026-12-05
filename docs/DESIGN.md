@@ -32,6 +32,8 @@ Single source of truth: `src/lib/palette.ts`. `global.css` uses the same hex val
 
 **The accent rule.** `#F2542D` is 3.45:1 on white (5.7:1 on near-black) — fine for marks, not for words. It colors _non-text things only_: the pixels (wordmark, logo, hero, favicon), the CTA arrow, the tile hover halftone and ghost word, focus rings, and `::selection` (with `#0A0A0A` text on it, 5.7:1). It never sets body text, link text or labels. The test holds it to 3:1 (WCAG non-text) on every background it sits on.
 
+**Hover washes are capped.** Where the accent is laid _under_ text — the tile halftone and the hovered ghost word — it is mixed at `--hover-tint` (18%, `hoverTint` in `palette.ts`), the most that keeps muted text at 4.5:1 (4.6:1 on white). The contrast test composites the wash and fails the build if the tint goes up. The canvas used 38% dots and a 30% ghost; both dropped muted text to ~3.6–4:1.
+
 There are no per-app colors: one accent keeps the sheet calm. Apps get their identity from their `kind` label and ghost word instead.
 
 ## Typography
@@ -40,7 +42,7 @@ There are no per-app colors: one accent keeps the sheet calm. Apps get their ide
 - **Doto** (display: wordmark, Latin tagline, shelf heading, ghost words, 404) — SIL OFL, self-hosted latin subset, wght 600–900.
 - All three together are ~57 KB. They are served from `/fonts` only — never Google Fonts (CSP, privacy, and it is unreachable from mainland China). `font-display: swap`; Geist and Doto are preloaded.
 - **Chinese: system sans fonts only.** No CJK webfont, ever (they are megabytes). Stack: `"Geist", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif`. Doto has no CJK glyphs, so every Doto element that can hold Chinese (tagline, shelf heading) switches to the sans stack under `:lang(zh-Hans)` at weight 600/700. Latin names and the wordmark stay in Latin fonts on both locales.
-- Sizes are set in px against the canvas, with one breakpoint at 900 px: wordmark ~92 → 58 px (clamped so its 5.4 em never leaves its column), tagline 44 → 32, shelf heading 64 → 44, about 28 → 22, footer motto 52 → 38. Body 16 px, manifesto 17 px, tiles 15 px, mono labels 12–13 px.
+- Sizes are set in px against the canvas, with one breakpoint at 900 px: wordmark ~90 → 59 px (sized from its own column with container units, `min(5.75rem, 100cqi / 5.5)`, so its non-wrapping ~5.4 em fits at any width, zoom or default text size), tagline 44 → 32, shelf heading 64 → 44, about 28 → 22, footer motto 52 → 38. Body 16 px, manifesto 17 px, tiles 15 px, mono labels 12–13 px.
 - Chinese text: looser `line-height` (1.75 vs 1.6 for Latin body); never letter-space CJK; punctuation stays full-width.
 
 ## Layout
@@ -49,7 +51,7 @@ There are no per-app colors: one accent keeps the sheet calm. Apps get their ide
 - **Header:** sticky, the page color at 82% over a 10 px backdrop blur. Logo left; GitHub icon, theme toggle, the other locale ("中" / "EN") and a hutu.si pill right. The pill hides at ≤ 900 px.
 - **Hero:** two columns (`1.1fr / 1fr`) — wordmark, tagline, manifesto and a "Browse the shelf ↓" link beside fig. 1. One column at ≤ 900 px.
 - **The shelf is a sheet:** tiles in an `<ol>` grid sharing 1 px `--line` hairlines with **zero gaps**. 3 columns, 2 at ≤ 64rem, 1 at ≤ 40rem. A mono counter ("09 things · more in the works") sits in the shelf head.
-- **Tile anatomy:** mono `01` · kind row → name → tagline (muted) → a native `<details name>` disclosure holding the description and the meta facts as one mono line (exclusive accordion — one open at a time) → links pinned at the tile's foot, with More +/Less − at the foot's right edge. A ghost word in Doto sits behind the bottom-right corner. Open tiles fill with `--ghost`; hover lays a 7 px accent halftone and tints the ghost word.
+- **Tile anatomy:** mono `01` · kind row → name → tagline (muted) → a native `<details name>` disclosure holding the description and the meta facts as one mono line (exclusive accordion — one open at a time) → links pinned at the tile's foot, with More +/Less − at the foot's right edge. A ghost word in Doto sits behind the bottom-right corner. Open tiles fill with `--ghost` (and take no halftone — dots on grey can't keep 4.5:1); hover lays a 7 px accent halftone and tints the ghost word, both at `--hover-tint`.
 - **About ("Maker's mark"):** a mono label column beside one large sentence. **Footer:** a dark block with the motto in large type, the same motto in the other language under it, and a 2×2 link grid.
 - `border-radius` only on round things (icon buttons, the pill). No shadows. Depth comes from `--ghost` fills and hairlines.
 
