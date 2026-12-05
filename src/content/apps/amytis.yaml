@@ -18,9 +18,6 @@ description:
 meta:
   en: [Open source · MIT, Static-site framework, Knowledge graph & wiki-links]
   zh: [开源 · MIT, 静态站点框架, 知识图谱与双向链接]
-accent:
-  light: "#047857"
-  dark: "#34D399"
 links:
   live: https://amytis.vercel.app
   github: https://github.com/hutusi/amytis

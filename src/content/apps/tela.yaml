@@ -18,8 +18,5 @@ description:
 meta:
   en: [Web app, Side-by-side translation, Bloggers claim their feed]
   zh: [网页应用, 原文译文对照, 博主认领订阅源]
-accent:
-  light: "#337344"
-  dark: "#4EB068"
 links:
   live: https://telaread.com

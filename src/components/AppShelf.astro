@@ -14,11 +14,17 @@ const t = ui[locale];
 const apps = (await getCollection("apps"))
   .map((entry) => entry.data)
   .sort((a, b) => a.order - b.order);
+const count = String(apps.length).padStart(2, "0");
 ---
 
-<section class="shelf" aria-labelledby="shelf-heading">
-  <h2 id="shelf-heading">{t.shelf.heading}</h2>
-  <p class="lede">{t.shelf.lede}</p>
+<section id="shelf" class="shelf" aria-labelledby="shelf-heading">
+  <div class="head">
+    <div class="intro">
+      <h2 id="shelf-heading">{t.shelf.heading}</h2>
+      <p class="lede">{t.shelf.lede}</p>
+    </div>
+    <p class="count">{count} {t.shelf.count}</p>
+  </div>
   {/* role kept: Safari/VoiceOver drop list semantics under list-style:none */}
   <ol role="list">
     {
@@ -26,64 +32,87 @@ const apps = (await getCollection("apps"))
         <AppTile app={app} index={index} locale={locale} />
       ))
     }
-    <li class="colophon"><p>{t.shelf.colophon}</p></li>
   </ol>
 </section>
 
 <style>
   .shelf {
-    padding-block-start: var(--space-xl);
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding-block: 40px 120px;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px 24px;
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 
   h2 {
-    font-size: var(--step-1);
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
+    font-family: var(--font-pixel);
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  :root:lang(zh-Hans) h2 {
+    font-family: var(--font-sans);
+    font-weight: 700;
   }
 
   .lede {
-    margin-block: 0.6em var(--space-l);
-    max-inline-size: 34em;
-    color: var(--ink-muted);
+    max-inline-size: 520px;
+    color: var(--muted);
   }
 
-  /* the stamp sheet: cells share hairlines, no gaps. The container draws
-     the start edges, every cell its end edges — so the sheet stays correct
-     at any cell count, including a ragged last row. */
+  .count {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* the sheet: cells share hairlines, no gaps. The container draws the
+     start edges, every cell its end edges — so the sheet stays correct at
+     any cell count, including a ragged last row. */
   ol {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     list-style: none;
     padding: 0;
-    border-block-start: 1px solid var(--rule);
-    border-inline-start: 1px solid var(--rule);
+    border-block-start: 1px solid var(--line);
+    border-inline-start: 1px solid var(--line);
   }
 
   ol > :global(li) {
-    border-inline-end: 1px solid var(--rule);
-    border-block-end: 1px solid var(--rule);
-  }
-
-  .colophon {
-    display: flex;
-    align-items: flex-end;
-    padding: var(--space-m);
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    color: var(--ink-muted);
+    border-inline-end: 1px solid var(--line);
+    border-block-end: 1px solid var(--line);
   }
 
   @media (max-width: 64rem) {
     ol {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    h2 {
+      font-size: 44px;
     }
   }
 
   @media (max-width: 40rem) {
     ol {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

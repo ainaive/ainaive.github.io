@@ -18,9 +18,6 @@ description:
 meta:
   en: [Browser game · Three.js, 100% procedural, 2–8 player co-op]
   zh: [浏览器游戏 · Three.js, 100% 程序生成, 2–8 人联机]
-accent:
-  light: "#7A5E16"
-  dark: "#F0BE3C"
 links:
   live: https://mc.ainaive.com
   github: https://github.com/hutusi/monecraft

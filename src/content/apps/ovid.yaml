@@ -18,8 +18,5 @@ description:
 meta:
   en: [Desktop app · Tauri, Inline WYSIWYG, Git built in]
   zh: [桌面应用 · Tauri, 行内所见即所得, 内置 Git]
-accent:
-  light: "#9A5827"
-  dark: "#D9975B"
 links:
   github: https://github.com/hutusi/ovid

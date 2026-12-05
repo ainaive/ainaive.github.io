@@ -15,20 +15,25 @@ const en = {
     ogLocale: "en_US",
   },
   skipLink: "Skip to content",
-  langToggle: {
-    label: "Language",
-    ariaCurrent: "current language",
+  header: {
+    navLabel: "Site",
+    github: "GitHub",
+    themeToggle: "Dark mode",
+    otherLocale: { short: "中", name: "中文" },
   },
   hero: {
-    tagline: "small software, honestly made",
     wordmarkAria: "AI Naive",
+    tagline: "Small software, honestly made.",
     manifesto:
       "AI Naive is “AI Native” with the T — the Technology — fallen out. None of Big Tech’s Technology, no grand narrative, no pitch deck. Just an ordinary developer, coding with AI, quietly making small things that are useless but fun.",
+    cta: "Browse the shelf",
+    figureAria: "A pixel letter T coming apart, its pixels falling away",
+    figureCaption: "fig. 1 — the T, falling out",
   },
   shelf: {
     heading: "The shelf",
     lede: "It might be useful, it might not — but it has to be fun, waiting for someone who shares your taste to find it.",
-    colophon: "More in the works.",
+    count: "things · more in the works",
   },
   appLinks: {
     live: "Visit",
@@ -40,15 +45,16 @@ const en = {
     detailsAria: "details",
   },
   about: {
-    heading: "About",
+    heading: "Maker’s mark",
     body: [
       "AI Naive is the maker’s mark of [hutusi](https://hutu.si) — fun things, made with AI.",
     ],
   },
   footer: {
-    line: "Useless, and therefore useful.",
-    sealAria: "AI Naive seal",
+    motto: ["Useless,", "and therefore useful."],
+    navLabel: "Footer",
     links: {
+      shelf: "The shelf",
       github: "GitHub",
       home: "hutu.si",
     },
@@ -69,20 +75,25 @@ const zh = {
     ogLocale: "zh_CN",
   },
   skipLink: "跳到正文",
-  langToggle: {
-    label: "语言",
-    ariaCurrent: "当前语言",
+  header: {
+    navLabel: "站点",
+    github: "GitHub",
+    themeToggle: "深色模式",
+    otherLocale: { short: "EN", name: "English" },
   },
   hero: {
-    tagline: "小软件，认真做",
     wordmarkAria: "AI Naive",
+    tagline: "小软件，认真做。",
     manifesto:
       "AI Naive，请注意不是 AI Native，中间少了 T —— 技术(Technology)。这里没有大公司的技术，不讲宏大叙事，不做路演幻灯片，只是一个普通开发者，借助 AI 编程，安安静静地做出一些无用而有趣的东西。",
+    cta: "看看架上",
+    figureAria: "一个像素字母 T 正在散开，像素纷纷掉落",
+    figureCaption: "图一 —— 掉落的 T",
   },
   shelf: {
     heading: "架上",
     lede: "这些软件可能有用，也可能无用，但一定要有趣，等待品味相投的你来发现。",
-    colophon: "更多在路上。",
+    count: "件 · 更多在路上",
   },
   appLinks: {
     live: "访问",
@@ -94,15 +105,16 @@ const zh = {
     detailsAria: "详情",
   },
   about: {
-    heading: "关于",
+    heading: "工坊印记",
     body: [
       "AI Naive 是 [hutusi](https://hutu.si) 的工坊印记 —— 用 AI 做有趣的东西。",
     ],
   },
   footer: {
-    line: "无用之用，方为大用。",
-    sealAria: "AI Naive 印章",
+    motto: ["无用之用，", "方为大用。"],
+    navLabel: "页脚",
     links: {
+      shelf: "架上",
       github: "GitHub",
       home: "hutu.si",
     },
@@ -119,16 +131,31 @@ const zh = {
 type UiShape = {
   meta: { title: string; description: string; ogLocale: string };
   skipLink: string;
-  langToggle: { label: string; ariaCurrent: string };
-  hero: { tagline: string; wordmarkAria: string; manifesto: string };
-  shelf: { heading: string; lede: string; colophon: string };
+  header: {
+    navLabel: string;
+    github: string;
+    themeToggle: string;
+    /** how this page names the other locale: short in the header, full in the footer */
+    otherLocale: { short: string; name: string };
+  };
+  hero: {
+    wordmarkAria: string;
+    tagline: string;
+    manifesto: string;
+    cta: string;
+    figureAria: string;
+    figureCaption: string;
+  };
+  /** count follows the zero-padded app count, e.g. "09 things · …" */
+  shelf: { heading: string; lede: string; count: string };
   appLinks: { live: string; github: string };
   appTile: { more: string; less: string; detailsAria: string };
   about: { heading: string; body: readonly string[] };
   footer: {
-    line: string;
-    sealAria: string;
-    links: { github: string; home: string };
+    /** the motto, one entry per display line */
+    motto: readonly string[];
+    navLabel: string;
+    links: { shelf: string; github: string; home: string };
   };
   notFound: {
     title: string;
@@ -153,3 +180,15 @@ export const site = {
 /** Path prefix for a locale: '' for en, '/zh' for zh. */
 export const localePath = (locale: Locale): string =>
   locale === "en" ? "" : "/zh";
+
+/** The other locale — every page links across to it. */
+export const otherLocale = (locale: Locale): Locale =>
+  locale === "en" ? "zh" : "en";
+
+/** The BCP 47 tag used in lang/hreflang attributes. */
+export const langTag = (locale: Locale): string =>
+  locale === "en" ? "en" : "zh-Hans";
+
+/** A motto on one line: Latin lines rejoin with a space, CJK lines with none. */
+export const mottoInline = (locale: Locale): string =>
+  ui[locale].footer.motto.join(locale === "en" ? " " : "");

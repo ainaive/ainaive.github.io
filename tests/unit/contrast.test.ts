@@ -1,11 +1,12 @@
 import { describe, expect, test } from "bun:test";
 
 import {
+  AA_NON_TEXT,
   AA_TEXT,
   contrastRatio,
   relativeLuminance,
 } from "../../src/lib/contrast";
-import { palette } from "../../src/lib/palette";
+import { footerInk, palette } from "../../src/lib/palette";
 
 describe("relativeLuminance", () => {
   test("black is 0 and white is 1", () => {
@@ -36,17 +37,32 @@ describe("contrastRatio", () => {
   });
 });
 
-describe("the Paper & Seal palette meets AA on its own paper", () => {
-  const onPaper: Array<[string, string, string]> = [
-    ["ink", palette.ink.light, palette.paper.light],
-    ["ink", palette.ink.dark, palette.paper.dark],
-    ["ink-muted", palette.inkMuted.light, palette.paper.light],
-    ["ink-muted", palette.inkMuted.dark, palette.paper.dark],
-    ["seal", palette.seal.light, palette.paper.light],
-    ["seal", palette.seal.dark, palette.paper.dark],
+describe("the Fallen Pixel palette meets AA", () => {
+  const text: Array<[string, string, string]> = [
+    ["fg on light bg", palette.fg.light, palette.bg.light],
+    ["fg on dark bg", palette.fg.dark, palette.bg.dark],
+    ["muted on light bg", palette.muted.light, palette.bg.light],
+    ["muted on dark bg", palette.muted.dark, palette.bg.dark],
+    ["muted on the open-tile ghost", palette.muted.light, palette.ghost.light],
+    ["footer text, light theme", footerInk.fg, palette.footerBg.light],
+    ["footer text, dark theme", footerInk.fg, palette.footerBg.dark],
+    ["footer muted, light theme", footerInk.muted, palette.footerBg.light],
+    ["footer muted, dark theme", footerInk.muted, palette.footerBg.dark],
   ];
 
-  test.each(onPaper)("%s meets AA", (_name, fg, bg) => {
+  test.each(text)("%s is readable text (4.5:1)", (_name, fg, bg) => {
     expect(contrastRatio(fg, bg)).toBeGreaterThanOrEqual(AA_TEXT);
+  });
+
+  // The accent never sets text (docs/DESIGN.md) — it draws pixels, arrows
+  // and focus rings, which need 3:1.
+  const marks: Array<[string, string, string]> = [
+    ["accent on light bg", palette.accent.light, palette.bg.light],
+    ["accent on dark bg", palette.accent.dark, palette.bg.dark],
+    ["accent on the footer", palette.accent.dark, palette.footerBg.dark],
+  ];
+
+  test.each(marks)("%s is a visible mark (3:1)", (_name, fg, bg) => {
+    expect(contrastRatio(fg, bg)).toBeGreaterThanOrEqual(AA_NON_TEXT);
   });
 });

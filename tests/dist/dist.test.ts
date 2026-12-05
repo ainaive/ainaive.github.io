@@ -32,7 +32,9 @@ describe("pages and platform assets exist", () => {
     "404.html",
     "favicon.svg",
     "apple-touch-icon.png",
-    "fonts/newsreader-latin.woff2",
+    "fonts/geist-latin.woff2",
+    "fonts/geist-mono-latin.woff2",
+    "fonts/doto-latin.woff2",
     "sitemap-index.xml",
     "robots.txt",
     "_headers",
@@ -97,9 +99,9 @@ describe("the shelf", () => {
     }
   });
 
-  test("colophon note closes the sheet on both locales", () => {
-    expect(enHtml).toContain("More in the works.");
-    expect(zhHtml).toContain("更多在路上。");
+  test("counts its apps on both locales", () => {
+    expect(enHtml).toMatch(/\b\d{2} things · more in the works/);
+    expect(zhHtml).toMatch(/\b\d{2} 件 · 更多在路上/);
   });
 });
 
@@ -157,11 +159,15 @@ describe("sitemap", () => {
 });
 
 describe("weight budget", () => {
-  test("HTML + CSS + font stays under 250 KB per locale", async () => {
-    const htmlBytes = Buffer.byteLength(enHtml);
-    const fontBytes = Bun.file(
-      join(DIST, "fonts/newsreader-latin.woff2"),
-    ).size;
+  test("HTML + CSS + fonts stay under 250 KB per locale", async () => {
+    const htmlBytes = Math.max(
+      Buffer.byteLength(enHtml),
+      Buffer.byteLength(zhHtml),
+    );
+    let fontBytes = 0;
+    for (const f of readdirSync(join(DIST, "fonts"))) {
+      if (f.endsWith(".woff2")) fontBytes += Bun.file(join(DIST, "fonts", f)).size;
+    }
     let cssBytes = 0;
     const astroDir = join(DIST, "_astro");
     if (existsSync(astroDir)) {

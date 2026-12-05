@@ -28,3 +28,6 @@ export const contrastRatio = (a: string, b: string): number => {
 
 /** WCAG AA for normal text. */
 export const AA_TEXT = 4.5;
+
+/** WCAG AA for non-text marks: focus indicators, icons, graphics. */
+export const AA_NON_TEXT = 3;

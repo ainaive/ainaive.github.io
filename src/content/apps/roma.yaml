@@ -19,9 +19,6 @@ description:
 meta:
   en: [Web app · Next.js, Curated lists & pages]
   zh: [网页应用 · Next.js, 精选片单与专题]
-accent:
-  light: "#8B2E2E"
-  dark: "#DD7A6A"
 links:
   live: https://babuban.com
   github: https://github.com/hutusi/roma

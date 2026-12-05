@@ -1,7 +1,8 @@
 ---
 /**
- * The brand device: "AI NATIVE" with the T struck through in seal red —
- * what remains is naive. Assistive tech hears "AI Naive", never "AI Native".
+ * The brand device: "AI NA IVE" in dot-matrix type, with three accent pixels
+ * scattered in the gap where the T fell out. Assistive tech hears "AI Naive",
+ * never the letters or the gap.
  */
 interface Props {
   ariaName: string;
@@ -12,20 +13,53 @@ const { ariaName } = Astro.props;
 
 <span class="wordmark" lang="en">
   <span class="visually-hidden">{ariaName}</span>
-  <span aria-hidden="true">AI&nbsp;NA<span class="lost-t">T</span>IVE</span>
+  <span aria-hidden="true"
+    >AI NA<span class="gap"
+      ><span class="px px-1"></span><span class="px px-2"></span><span
+        class="px px-3"></span></span
+    >IVE</span
+  >
 </span>
 
 <style>
   .wordmark {
-    font-weight: 500;
-    letter-spacing: 0.015em;
-    font-variant-numeric: lining-nums;
+    white-space: nowrap;
   }
 
-  .lost-t {
-    color: color-mix(in oklab, var(--ink) 34%, transparent);
-    text-decoration: line-through;
-    text-decoration-color: var(--seal);
-    text-decoration-thickness: 0.075em;
+  /* the hole the T left behind — its pixels have landed near the baseline */
+  .gap {
+    position: relative;
+    display: inline-block;
+    inline-size: 0.6em;
+    block-size: 0.7em;
+  }
+
+  .px {
+    position: absolute;
+    display: block;
+    background: var(--accent);
+  }
+
+  .px-1 {
+    inset-inline-start: 0.205em;
+    inset-block-start: 0.605em;
+    inline-size: 0.09em;
+    block-size: 0.09em;
+  }
+
+  .px-2 {
+    inset-inline-start: 0.325em;
+    inset-block-start: 0.62em;
+    inline-size: 0.07em;
+    block-size: 0.07em;
+    opacity: 0.85;
+  }
+
+  .px-3 {
+    inset-inline-start: 0.125em;
+    inset-block-start: 0.64em;
+    inline-size: 0.05em;
+    block-size: 0.05em;
+    opacity: 0.7;
   }
 </style>

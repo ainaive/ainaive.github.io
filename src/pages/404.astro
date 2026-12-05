@@ -1,5 +1,5 @@
 ---
-import Seal from "../components/Seal.astro";
+import LogoMark from "../components/LogoMark.astro";
 import { ui } from "../i18n/ui";
 import Base from "../layouts/Base.astro";
 
@@ -9,15 +9,15 @@ const zh = ui.zh.notFound;
 
 <Base locale="en" title={en.title} noSeo>
   <main id="main" class="shell">
-    <p class="mark"><Seal size={44} /></p>
+    <p class="mark"><LogoMark size={42} /></p>
     <h1>{en.heading}</h1>
     <section>
       <p>{en.message}</p>
-      <a href="/">{en.backHome}</a>
+      <a class="ink-link" href="/">{en.backHome}</a>
     </section>
     <section lang="zh-Hans">
       <p>{zh.message}</p>
-      <a href="/zh/" hreflang="zh-Hans">{zh.backHome}</a>
+      <a class="ink-link" href="/zh/" hreflang="zh-Hans">{zh.backHome}</a>
     </section>
   </main>
 </Base>
@@ -28,19 +28,15 @@ const zh = ui.zh.notFound;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: var(--space-m);
-    padding-block: var(--space-xl);
-  }
-
-  .mark {
-    margin: 0;
+    gap: 24px;
+    padding-block: 72px;
   }
 
   h1 {
-    font-size: var(--step-4);
-    font-weight: 500;
+    font-family: var(--font-pixel);
+    font-size: clamp(5rem, 3rem + 10vw, 9rem);
+    font-weight: 900;
     line-height: 1;
-    color: var(--seal);
   }
 
   section {
@@ -48,8 +44,9 @@ const zh = ui.zh.notFound;
   }
 
   section + section {
-    border-block-start: 1px solid var(--rule);
-    padding-block-start: var(--space-m);
+    border-block-start: 1px solid var(--line);
+    padding-block-start: 24px;
+    line-height: 1.75;
   }
 
   section p {

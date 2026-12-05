@@ -17,9 +17,6 @@ description:
 meta:
   en: [Personal homepage, Zero dependencies, Generative art · Canvas]
   zh: [个人主页, 零依赖, 生成艺术 · Canvas]
-accent:
-  light: "#A63A2C"
-  dark: "#CC766C"
 links:
   live: https://hutu.si
   github: https://github.com/hutusi/hutu.si

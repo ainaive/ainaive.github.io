@@ -1,16 +1,23 @@
 /**
- * The Paper & Seal palette — single source of truth.
+ * The Fallen Pixel palette — single source of truth.
  * The CSS custom properties in src/styles/global.css must use these exact
- * values (a unit test keeps them in sync), and the content schema checks
- * every app accent against the paper values here.
- * Documented in docs/DESIGN.md.
+ * values (a unit test keeps them in sync), and a contrast test checks every
+ * text pairing. Documented in docs/DESIGN.md.
  */
 export const palette = {
-  paper: { light: "#F7F3EB", dark: "#201D18" },
-  paperDeep: { light: "#EFEAE0", dark: "#191713" },
-  ink: { light: "#2B2620", dark: "#E8E2D6" },
-  inkMuted: { light: "#6B6257", dark: "#A89F90" },
-  seal: { light: "#A93E26", dark: "#E08063" },
+  bg: { light: "#FFFFFF", dark: "#0A0A0A" },
+  fg: { light: "#0A0A0A", dark: "#F5F5F5" },
+  muted: { light: "#666666", dark: "#A1A1A1" },
+  line: { light: "#EAEAEA", dark: "#242424" },
+  ghost: { light: "#F4F4F4", dark: "#161616" },
+  pill: { light: "#E0E0E0", dark: "#333333" },
+  footerBg: { light: "#0A0A0A", dark: "#111111" },
+  footerLine: { light: "#0A0A0A", dark: "#242424" },
+  /** Non-text marks only (pixels, arrows, halftone, focus) — never body text. */
+  accent: { light: "#F2542D", dark: "#F2542D" },
 } as const;
+
+/** The footer is always a dark block, whatever the page theme. */
+export const footerInk = { fg: "#FAFAFA", muted: "#A1A1A1" } as const;
 
 export type ColorPair = { light: string; dark: string };

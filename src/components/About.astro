@@ -12,28 +12,66 @@ const t = ui[locale];
 
 <section class="about" aria-labelledby="about-heading">
   <h2 id="about-heading">{t.about.heading}</h2>
-  {
-    t.about.body.map((paragraph) => (
-      <p set:html={renderInlineLinks(paragraph)} />
-    ))
-  }
+  <div class="body">
+    {
+      t.about.body.map((paragraph) => (
+        <p set:html={renderInlineLinks(paragraph)} />
+      ))
+    }
+  </div>
 </section>
 
 <style>
   .about {
-    padding-block: var(--space-xl);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 32px;
+    padding-block: 64px 120px;
+    border-block-start: 1px solid var(--line);
   }
 
   h2 {
-    font-size: var(--step-1);
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
   }
 
   p {
-    margin-block-start: 1em;
-    max-inline-size: 34em;
+    font-size: 28px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+
+  :root:lang(zh-Hans) p {
+    letter-spacing: 0;
+  }
+
+  p + p {
+    margin-block-start: 0.6em;
+  }
+
+  .body :global(a) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--pill);
+    text-underline-offset: 0.25em;
+  }
+
+  .body :global(a:hover) {
+    opacity: 1;
+    text-decoration-color: currentColor;
+  }
+
+  @media (max-width: 900px) {
+    .about {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      padding-block: 48px 80px;
+    }
+
+    p {
+      font-size: 22px;
+    }
   }
 </style>
