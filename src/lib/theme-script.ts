@@ -10,19 +10,24 @@
  * a page restored from the back/forward cache (pageshow, persisted) never
  * re-runs this script, and another tab can change the choice (storage).
  *
- * Without JS (or storage) nothing breaks: the toggle stays hidden and the
- * page follows the system setting through light-dark().
+ * Without JS or readable storage nothing breaks: the script stops before
+ * marking data-js, so the toggle stays hidden and the page follows the
+ * system setting through light-dark(). A toggle that couldn't remember
+ * would forget on every navigation, and on Back.
  */
 export const themeScript = `(() => {
   const root = document.documentElement;
+  let store;
+  try {
+    store = localStorage;
+    store.getItem("theme");
+  } catch {
+    return;
+  }
   const media = matchMedia("(prefers-color-scheme: dark)");
   const saved = () => {
-    try {
-      const theme = localStorage.getItem("theme");
-      return theme === "light" || theme === "dark" ? theme : "";
-    } catch {
-      return "";
-    }
+    const theme = store.getItem("theme");
+    return theme === "light" || theme === "dark" ? theme : "";
   };
   const isDark = () => (root.dataset.theme || (media.matches ? "dark" : "light")) === "dark";
   const sync = () => {
@@ -51,7 +56,7 @@ export const themeScript = `(() => {
     const next = isDark() ? "light" : "dark";
     root.dataset.theme = next;
     try {
-      localStorage.setItem("theme", next);
+      store.setItem("theme", next);
     } catch {}
     sync();
   });

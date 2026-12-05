@@ -3,6 +3,58 @@ import { join } from "node:path";
 
 import { themeScript } from "../../src/lib/theme-script";
 
+/**
+ * Runs the real script against a just-big-enough fake browser.
+ * `storage: "blocked"` makes reading `localStorage` throw, as Chrome and
+ * Firefox do when a visitor blocks site data.
+ */
+const boot = ({
+  storage,
+  systemDark = false,
+}: {
+  storage: Map<string, string> | "blocked";
+  systemDark?: boolean;
+}) => {
+  const dataset: Record<string, string | undefined> = {};
+  const pressed: { value?: string } = {};
+  const listeners = new Map<string, ((event: object) => void)[]>();
+  const on = (type: string, listener: (event: object) => void) =>
+    listeners.set(type, [...(listeners.get(type) ?? []), listener]);
+  class Element {
+    closest = () => this;
+  }
+  const env = {
+    document: {
+      documentElement: { dataset },
+      addEventListener: on,
+      querySelectorAll: () => [
+        { setAttribute: (_: string, value: string) => (pressed.value = value) },
+      ],
+    },
+    matchMedia: () => ({ matches: systemDark, addEventListener() {} }),
+    addEventListener: on,
+    Element,
+    get localStorage() {
+      if (storage === "blocked") throw new Error("SecurityError");
+      return {
+        getItem: (key: string) => storage.get(key) ?? null,
+        setItem: (key: string, value: string) => storage.set(key, value),
+      };
+    },
+  };
+  new Function("env", `with (env) { ${themeScript} }`)(env);
+  const fire = (type: string, event: object = {}) => {
+    for (const listener of listeners.get(type) ?? []) listener(event);
+  };
+  return {
+    dataset,
+    pressed,
+    listeners,
+    fire,
+    click: () => fire("click", { target: new Element() }),
+  };
+};
+
 const hash = new Bun.CryptoHasher("sha256")
   .update(themeScript)
   .digest("base64");
@@ -33,6 +85,39 @@ describe("the theme script (ADR 0004)", () => {
     ]) {
       expect(themeScript).not.toContain(banned);
     }
+  });
+
+  test("applies a saved choice and marks the page as scripted", () => {
+    const page = boot({ storage: new Map([["theme", "dark"]]) });
+    expect(page.dataset.theme).toBe("dark");
+    expect(page.dataset.js).toBe("");
+  });
+
+  test("remembers a click", () => {
+    const storage = new Map<string, string>();
+    const page = boot({ storage });
+    page.click();
+    expect(page.dataset.theme).toBe("dark");
+    expect(storage.get("theme")).toBe("dark");
+    expect(page.pressed.value).toBe("true");
+  });
+
+  test("re-reads the choice after Back and when another tab changes it", () => {
+    const storage = new Map([["theme", "dark"]]);
+    const page = boot({ storage });
+    storage.set("theme", "light");
+    page.fire("pageshow", { persisted: true });
+    expect(page.dataset.theme).toBe("light");
+    storage.delete("theme");
+    page.fire("storage", { key: null });
+    expect(page.dataset.theme).toBeUndefined();
+  });
+
+  test("without readable storage, offers no toggle and changes nothing", () => {
+    const page = boot({ storage: "blocked", systemDark: true });
+    expect(page.dataset.js).toBeUndefined();
+    expect(page.dataset.theme).toBeUndefined();
+    expect(page.listeners.size).toBe(0);
   });
 
   test("stays tiny", () => {
