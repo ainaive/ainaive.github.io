@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { join } from "node:path";
 
-import { footerInk, palette } from "../../src/lib/palette";
+import { footerInk, hoverTint, palette } from "../../src/lib/palette";
 
 /**
  * docs/DESIGN.md declares src/lib/palette.ts the single source of truth and
@@ -29,4 +29,8 @@ describe("global.css matches palette.ts", () => {
       expect(await css()).toContain(`: ${hex.toLowerCase()};`);
     },
   );
+
+  test("the hover tint matches", async () => {
+    expect(await css()).toContain(`--hover-tint: ${hoverTint}%;`);
+  });
 });

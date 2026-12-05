@@ -26,6 +26,24 @@ export const contrastRatio = (a: string, b: string): number => {
   return (lighter + 0.05) / (darker + 0.05);
 };
 
+/**
+ * `top` painted at `alpha` (0–1) over an opaque `bottom` — what the browser
+ * composites for color-mix(in srgb, top N%, transparent) on that background.
+ */
+export const blend = (top: string, bottom: string, alpha: number): string => {
+  if (!HEX_COLOR.test(top) || !HEX_COLOR.test(bottom)) {
+    throw new Error(`expected #rrggbb colors, got "${top}" and "${bottom}"`);
+  }
+  const channels = (hex: string) =>
+    [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16));
+  const [t, b] = [channels(top), channels(bottom)];
+  return `#${t
+    .map((value, i) => Math.round(value * alpha + b[i]! * (1 - alpha)))
+    .map((value) => value.toString(16).padStart(2, "0"))
+    .join("")
+    .toUpperCase()}`;
+};
+
 /** WCAG AA for normal text. */
 export const AA_TEXT = 4.5;
 

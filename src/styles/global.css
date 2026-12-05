@@ -63,6 +63,8 @@
   --footer-muted: #a1a1a1;
   /* non-text marks only: pixels, arrows, halftone, focus rings */
   --accent: #f2542d;
+  /* accent share of hover washes — capped so muted text keeps 4.5:1 */
+  --hover-tint: 18%;
 
   --font-sans:
     "Geist", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",

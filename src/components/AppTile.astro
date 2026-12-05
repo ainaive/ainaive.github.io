@@ -74,17 +74,21 @@ const links = [
     padding: 24px 24px 20px;
   }
 
-  /* a halftone of accent dots — the pixels again, at rest */
+  /* a halftone of accent dots — the pixels again, at rest. Text sits on
+     the dots, so their strength is the contrast-capped --hover-tint. */
   .app-tile:hover {
     background-image: radial-gradient(
-      color-mix(in srgb, var(--accent) 38%, transparent) 1px,
+      color-mix(in srgb, var(--accent) var(--hover-tint), transparent) 1px,
       transparent 1.4px
     );
     background-size: 7px 7px;
   }
 
+  /* an open tile is already marked by its fill; dots on the grey would
+     drop muted text below 4.5:1 at any visible tint */
   .app-tile:has(details[open]) {
     background-color: var(--ghost);
+    background-image: none;
   }
 
   .kicker {
@@ -224,8 +228,10 @@ const links = [
     user-select: none;
   }
 
+  /* More/Less and the links sit over the ghost word, so it takes the
+     same capped tint as the dots */
   .app-tile:hover .ghost {
-    color: color-mix(in srgb, var(--accent) 30%, var(--bg));
+    color: color-mix(in srgb, var(--accent) var(--hover-tint), var(--bg));
   }
 
   .app-tile:has(details[open]) .ghost {

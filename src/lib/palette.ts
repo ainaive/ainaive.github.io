@@ -17,6 +17,13 @@ export const palette = {
   accent: { light: "#F2542D", dark: "#F2542D" },
 } as const;
 
+/**
+ * How much accent a hover wash carries (the tile halftone and ghost word),
+ * in percent. Muted text sits on top of both, so this is capped by contrast:
+ * 18% keeps it at 4.6:1 on white; the canvas's 38% fell to 3.6:1.
+ */
+export const hoverTint = 18;
+
 /** The footer is always a dark block, whatever the page theme. */
 export const footerInk = { fg: "#FAFAFA", muted: "#A1A1A1" } as const;
 
