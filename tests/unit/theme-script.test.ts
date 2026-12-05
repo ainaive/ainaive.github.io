@@ -6,13 +6,14 @@ import { themeScript } from "../../src/lib/theme-script";
 /**
  * Runs the real script against a just-big-enough fake browser.
  * `storage: "blocked"` makes reading `localStorage` throw, as Chrome and
- * Firefox do when a visitor blocks site data.
+ * Firefox do when a visitor blocks site data; `"full"` makes writes throw,
+ * as a full quota does.
  */
 const boot = ({
   storage,
   systemDark = false,
 }: {
-  storage: Map<string, string> | "blocked";
+  storage: Map<string, string> | "blocked" | "full";
   systemDark?: boolean;
 }) => {
   const dataset: Record<string, string | undefined> = {};
@@ -36,9 +37,13 @@ const boot = ({
     Element,
     get localStorage() {
       if (storage === "blocked") throw new Error("SecurityError");
+      const saved = storage === "full" ? new Map<string, string>() : storage;
       return {
-        getItem: (key: string) => storage.get(key) ?? null,
-        setItem: (key: string, value: string) => storage.set(key, value),
+        getItem: (key: string) => saved.get(key) ?? null,
+        setItem: (key: string, value: string) => {
+          if (storage === "full") throw new Error("QuotaExceededError");
+          saved.set(key, value);
+        },
       };
     },
   };
@@ -118,6 +123,14 @@ describe("the theme script (ADR 0004)", () => {
     expect(page.dataset.js).toBeUndefined();
     expect(page.dataset.theme).toBeUndefined();
     expect(page.listeners.size).toBe(0);
+  });
+
+  test("a choice that can't be saved changes nothing and hides the toggle", () => {
+    const page = boot({ storage: "full" });
+    page.click();
+    expect(page.dataset.theme).toBeUndefined();
+    expect(page.pressed.value).toBe("false");
+    expect(page.dataset.js).toBeUndefined();
   });
 
   test("stays tiny", () => {

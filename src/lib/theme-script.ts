@@ -13,7 +13,9 @@
  * Without JS or readable storage nothing breaks: the script stops before
  * marking data-js, so the toggle stays hidden and the page follows the
  * system setting through light-dark(). A toggle that couldn't remember
- * would forget on every navigation, and on Back.
+ * would forget on every navigation, and on Back. For the same reason a
+ * click only changes the theme once the choice is saved; if saving fails
+ * (a full quota), the toggle hides instead.
  */
 export const themeScript = `(() => {
   const root = document.documentElement;
@@ -54,10 +56,13 @@ export const themeScript = `(() => {
   document.addEventListener("click", (event) => {
     if (!(event.target instanceof Element) || !event.target.closest("[data-theme-toggle]")) return;
     const next = isDark() ? "light" : "dark";
-    root.dataset.theme = next;
     try {
       store.setItem("theme", next);
-    } catch {}
+    } catch {
+      delete root.dataset.js;
+      return;
+    }
+    root.dataset.theme = next;
     sync();
   });
 })();`;
