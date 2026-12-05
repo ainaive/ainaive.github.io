@@ -3,8 +3,9 @@
   Design-time tool, never shipped: the source for public/og/og-{en,zh}.png.
   Open with ?locale=en or ?locale=zh at exactly 1200×630 and screenshot
   (recipe in README.md). Fonts load relative to ../public/.
-  The taglines below are copies of hero.tagline in src/i18n/ui.ts — that file
-  is the source of truth; keep them in sync when the copy changes.
+  The taglines below are copies of hero.tagline in src/i18n/ui.ts, and the
+  pixel T is a snapshot of src/lib/pixel-t.ts (CELL = 15) — those files are
+  the source of truth; regenerate this when either changes.
 -->
 <html lang="en">
   <head>
@@ -12,9 +13,16 @@
     <title>OG image template</title>
     <style>
       @font-face {
-        font-family: "Newsreader";
-        src: url("../public/fonts/newsreader-latin.woff2") format("woff2");
-        font-weight: 400 700;
+        font-family: "Doto";
+        src: url("../public/fonts/doto-latin.woff2") format("woff2");
+        font-weight: 600 900;
+        font-display: block;
+      }
+
+      @font-face {
+        font-family: "Geist Mono";
+        src: url("../public/fonts/geist-mono-latin.woff2") format("woff2");
+        font-weight: 400 500;
         font-display: block;
       }
 
@@ -25,102 +33,279 @@
 
       .card {
         position: relative;
+        display: grid;
+        grid-template-columns: 1fr 360px;
+        align-items: center;
+        gap: 48px;
         width: 1200px;
         height: 630px;
         box-sizing: border-box;
-        padding: 96px 104px;
-        background: #f7f3eb;
-        color: #2b2620;
-        font-family: "Newsreader", Georgia, "Songti SC", serif;
-        font-optical-sizing: auto;
+        padding: 0 104px;
+        background: #ffffff;
+        color: #0a0a0a;
         overflow: hidden;
+        -webkit-font-smoothing: antialiased;
       }
 
       .wordmark {
-        font-size: 132px;
-        font-weight: 500;
-        line-height: 1;
-        letter-spacing: 0.01em;
+        font-family: "Doto", monospace;
+        font-size: 112px;
+        font-weight: 900;
+        line-height: 0.95;
+        white-space: nowrap;
       }
 
-      .lost-t {
-        color: rgb(43 38 32 / 34%);
-        text-decoration: line-through;
-        text-decoration-color: #a93e26;
-        text-decoration-thickness: 10px;
+      .gap {
+        position: relative;
+        display: inline-block;
+        width: 0.6em;
+        height: 0.7em;
       }
 
-      .underline {
+      .gap i {
+        position: absolute;
         display: block;
-        width: 560px;
-        height: 14px;
-        margin-top: 18px;
-        color: #a93e26;
+        background: #f2542d;
       }
 
       .tagline {
-        margin-top: 56px;
-        font-family: ui-monospace, "SF Mono", Menlo, monospace;
-        font-size: 34px;
-        letter-spacing: 0.08em;
-        color: #a93e26;
+        margin-top: 28px;
+        font-family: "Doto", monospace;
+        font-size: 50px;
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: #666666;
+      }
+
+      :root:lang(zh-Hans) .tagline {
+        font-family:
+          "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+        letter-spacing: 0;
       }
 
       .domain {
         position: absolute;
         left: 104px;
-        bottom: 88px;
-        font-size: 30px;
-        color: #6b6257;
+        bottom: 72px;
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 24px;
+        color: #666666;
       }
 
-      .seal {
-        position: absolute;
-        right: 104px;
-        bottom: 88px;
-        width: 120px;
-        height: 120px;
-        color: #a93e26;
+      .t {
+        width: 360px;
+        height: 360px;
+        fill: #f2542d;
       }
     </style>
   </head>
   <body>
     <div class="card">
-      <div class="wordmark">AI&nbsp;NA<span class="lost-t">T</span>IVE</div>
-      <svg class="underline" viewBox="0 0 220 10" preserveAspectRatio="none">
-        <path
-          d="M3 6.8 C 38 3.6, 74 6.6, 108 5.2 C 142 3.9, 176 6.4, 217 4.6"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-        ></path>
+      <div>
+        <div class="wordmark">
+          AI NA<span class="gap"
+            ><i
+              style="left: 0.205em; top: 0.605em; width: 0.09em; height: 0.09em"
+            ></i
+            ><i
+              style="
+                left: 0.325em;
+                top: 0.62em;
+                width: 0.07em;
+                height: 0.07em;
+                opacity: 0.85;
+              "
+            ></i
+            ><i
+              style="
+                left: 0.125em;
+                top: 0.64em;
+                width: 0.05em;
+                height: 0.05em;
+                opacity: 0.7;
+              "
+            ></i></span
+          >IVE
+        </div>
+        <div class="tagline" id="tagline">Small software, honestly made.</div>
+      </div>
+      <svg class="t" viewBox="0 0 360 360">
+        <rect x="31.05" y="31.05" width="12.9" height="12.9" />
+        <rect x="48" y="33" width="9" height="9" />
+        <rect x="63" y="33" width="9" height="9" />
+        <rect x="76.05" y="31.05" width="12.9" height="12.9" />
+        <rect x="91.05" y="31.05" width="12.9" height="12.9" />
+        <rect x="108" y="33" width="9" height="9" />
+        <rect x="123" y="33" width="9" height="9" />
+        <rect x="138" y="33" width="9" height="9" />
+        <rect x="153" y="33" width="9" height="9" />
+        <rect x="168" y="33" width="9" height="9" />
+        <rect x="181.05" y="31.05" width="12.9" height="12.9" />
+        <rect x="196.05" y="31.05" width="12.9" height="12.9" />
+        <rect x="213" y="33" width="9" height="9" />
+        <rect x="226.05" y="31.05" width="12.9" height="12.9" />
+        <rect x="241.05" y="31.05" width="12.9" height="12.9" />
+        <rect x="256.05" y="31.05" width="12.9" height="12.9" />
+        <rect x="271.05" y="31.05" width="12.9" height="12.9" />
+        <rect x="288" y="33" width="9" height="9" />
+        <rect x="303" y="33" width="9" height="9" />
+        <rect x="320.03" y="35.03" width="4.95" height="4.95" />
+        <rect x="33" y="48" width="9" height="9" />
+        <rect x="46.05" y="46.05" width="12.9" height="12.9" />
+        <rect x="61.05" y="46.05" width="12.9" height="12.9" />
+        <rect x="76.05" y="46.05" width="12.9" height="12.9" />
+        <rect x="91.05" y="46.05" width="12.9" height="12.9" />
+        <rect x="106.05" y="46.05" width="12.9" height="12.9" />
+        <rect x="121.05" y="46.05" width="12.9" height="12.9" />
+        <rect x="136.05" y="46.05" width="12.9" height="12.9" />
+        <rect x="151.05" y="46.05" width="12.9" height="12.9" />
+        <rect x="166.05" y="46.05" width="12.9" height="12.9" />
+        <rect x="181.05" y="46.05" width="12.9" height="12.9" />
+        <rect x="196.05" y="46.05" width="12.9" height="12.9" />
+        <rect x="211.05" y="46.05" width="12.9" height="12.9" />
+        <rect x="226.05" y="46.05" width="12.9" height="12.9" />
+        <rect x="243" y="48" width="9" height="9" />
+        <rect x="258" y="48" width="9" height="9" />
+        <rect x="273" y="48" width="9" height="9" />
+        <rect x="288" y="48" width="9" height="9" />
+        <rect x="303" y="48" width="9" height="9" />
+        <rect x="320.03" y="50.03" width="4.95" height="4.95" />
+        <rect x="33" y="63" width="9" height="9" />
+        <rect x="46.05" y="61.05" width="12.9" height="12.9" />
+        <rect x="61.05" y="61.05" width="12.9" height="12.9" />
+        <rect x="76.05" y="61.05" width="12.9" height="12.9" />
+        <rect x="91.05" y="61.05" width="12.9" height="12.9" />
+        <rect x="106.05" y="61.05" width="12.9" height="12.9" />
+        <rect x="121.05" y="61.05" width="12.9" height="12.9" />
+        <rect x="136.05" y="61.05" width="12.9" height="12.9" />
+        <rect x="151.05" y="61.05" width="12.9" height="12.9" />
+        <rect x="166.05" y="61.05" width="12.9" height="12.9" />
+        <rect x="183" y="63" width="9" height="9" />
+        <rect x="196.05" y="61.05" width="12.9" height="12.9" />
+        <rect x="213" y="63" width="9" height="9" />
+        <rect x="228" y="63" width="9" height="9" />
+        <rect x="241.05" y="61.05" width="12.9" height="12.9" />
+        <rect x="256.05" y="61.05" width="12.9" height="12.9" />
+        <rect x="273" y="63" width="9" height="9" />
+        <rect x="288" y="63" width="9" height="9" />
+        <rect x="303" y="63" width="9" height="9" />
+        <rect x="318" y="63" width="9" height="9" />
+        <rect x="33" y="78" width="9" height="9" />
+        <rect x="46.05" y="76.05" width="12.9" height="12.9" />
+        <rect x="61.05" y="76.05" width="12.9" height="12.9" />
+        <rect x="78" y="78" width="9" height="9" />
+        <rect x="93" y="78" width="9" height="9" />
+        <rect x="106.05" y="76.05" width="12.9" height="12.9" />
+        <rect x="123" y="78" width="9" height="9" />
+        <rect x="136.05" y="76.05" width="12.9" height="12.9" />
+        <rect x="151.05" y="76.05" width="12.9" height="12.9" />
+        <rect x="166.05" y="76.05" width="12.9" height="12.9" />
+        <rect x="183" y="78" width="9" height="9" />
+        <rect x="196.05" y="76.05" width="12.9" height="12.9" />
+        <rect x="213" y="78" width="9" height="9" />
+        <rect x="226.05" y="76.05" width="12.9" height="12.9" />
+        <rect x="241.05" y="76.05" width="12.9" height="12.9" />
+        <rect x="256.05" y="76.05" width="12.9" height="12.9" />
+        <rect x="273" y="78" width="9" height="9" />
+        <rect x="288" y="78" width="9" height="9" />
+        <rect x="305.03" y="80.03" width="4.95" height="4.95" />
+        <rect x="320.03" y="80.03" width="4.95" height="4.95" />
+        <rect x="33" y="93" width="9" height="9" />
+        <rect x="48" y="93" width="9" height="9" />
+        <rect x="61.05" y="91.05" width="12.9" height="12.9" />
+        <rect x="76.05" y="91.05" width="12.9" height="12.9" />
+        <rect x="91.05" y="91.05" width="12.9" height="12.9" />
+        <rect x="106.05" y="91.05" width="12.9" height="12.9" />
+        <rect x="121.05" y="91.05" width="12.9" height="12.9" />
+        <rect x="136.05" y="91.05" width="12.9" height="12.9" />
+        <rect x="151.05" y="91.05" width="12.9" height="12.9" />
+        <rect x="166.05" y="91.05" width="12.9" height="12.9" />
+        <rect x="181.05" y="91.05" width="12.9" height="12.9" />
+        <rect x="196.05" y="91.05" width="12.9" height="12.9" />
+        <rect x="211.05" y="91.05" width="12.9" height="12.9" />
+        <rect x="226.05" y="91.05" width="12.9" height="12.9" />
+        <rect x="241.05" y="91.05" width="12.9" height="12.9" />
+        <rect x="258" y="93" width="9" height="9" />
+        <rect x="273" y="93" width="9" height="9" />
+        <rect x="290.03" y="95.03" width="4.95" height="4.95" />
+        <rect x="305.03" y="95.03" width="4.95" height="4.95" />
+        <rect x="320.03" y="95.03" width="4.95" height="4.95" />
+        <rect x="136.05" y="106.05" width="12.9" height="12.9" />
+        <rect x="151.05" y="106.05" width="12.9" height="12.9" />
+        <rect x="166.05" y="106.05" width="12.9" height="12.9" />
+        <rect x="181.05" y="106.05" width="12.9" height="12.9" />
+        <rect x="196.05" y="106.05" width="12.9" height="12.9" />
+        <rect x="213" y="108" width="9" height="9" />
+        <rect x="136.05" y="121.05" width="12.9" height="12.9" />
+        <rect x="151.05" y="121.05" width="12.9" height="12.9" />
+        <rect x="166.05" y="121.05" width="12.9" height="12.9" />
+        <rect x="181.05" y="121.05" width="12.9" height="12.9" />
+        <rect x="196.05" y="121.05" width="12.9" height="12.9" />
+        <rect x="211.05" y="121.05" width="12.9" height="12.9" />
+        <rect x="138" y="138" width="9" height="9" />
+        <rect x="153" y="138" width="9" height="9" />
+        <rect x="166.05" y="136.05" width="12.9" height="12.9" />
+        <rect x="181.05" y="136.05" width="12.9" height="12.9" />
+        <rect x="196.05" y="136.05" width="12.9" height="12.9" />
+        <rect x="211.05" y="136.05" width="12.9" height="12.9" />
+        <rect x="136.05" y="151.05" width="12.9" height="12.9" />
+        <rect x="151.05" y="151.05" width="12.9" height="12.9" />
+        <rect x="166.05" y="151.05" width="12.9" height="12.9" />
+        <rect x="181.05" y="151.05" width="12.9" height="12.9" />
+        <rect x="196.05" y="151.05" width="12.9" height="12.9" />
+        <rect x="211.05" y="151.05" width="12.9" height="12.9" />
+        <rect x="136.05" y="166.05" width="12.9" height="12.9" />
+        <rect x="151.05" y="166.05" width="12.9" height="12.9" />
+        <rect x="166.05" y="166.05" width="12.9" height="12.9" />
+        <rect x="181.05" y="166.05" width="12.9" height="12.9" />
+        <rect x="198" y="168" width="9" height="9" />
+        <rect x="213" y="168" width="9" height="9" />
+        <rect x="138" y="183" width="9" height="9" />
+        <rect x="151.05" y="181.05" width="12.9" height="12.9" />
+        <rect x="168" y="183" width="9" height="9" />
+        <rect x="183" y="183" width="9" height="9" />
+        <rect x="196.05" y="181.05" width="12.9" height="12.9" />
+        <rect x="213" y="183" width="9" height="9" />
+        <rect x="136.05" y="196.05" width="12.9" height="12.9" />
+        <rect x="153" y="198" width="9" height="9" />
+        <rect x="168" y="198" width="9" height="9" />
+        <rect x="183" y="198" width="9" height="9" />
+        <rect x="198" y="198" width="9" height="9" />
+        <rect x="213" y="198" width="9" height="9" />
+        <rect x="140.03" y="215.03" width="4.95" height="4.95" />
+        <rect x="153" y="213" width="9" height="9" />
+        <rect x="168" y="213" width="9" height="9" />
+        <rect x="185.03" y="215.03" width="4.95" height="4.95" />
+        <rect x="198" y="213" width="9" height="9" />
+        <rect x="215.03" y="215.03" width="4.95" height="4.95" />
+        <rect x="140.03" y="230.03" width="4.95" height="4.95" />
+        <rect x="153" y="228" width="9" height="9" />
+        <rect x="170.03" y="230.03" width="4.95" height="4.95" />
+        <rect x="185.03" y="230.03" width="4.95" height="4.95" />
+        <rect x="198" y="228" width="9" height="9" />
+        <rect x="213" y="228" width="9" height="9" />
+        <rect x="140.03" y="245.03" width="4.95" height="4.95" />
+        <rect x="170.03" y="245.03" width="4.95" height="4.95" />
+        <rect x="185.03" y="245.03" width="4.95" height="4.95" />
+        <rect x="200.03" y="245.03" width="4.95" height="4.95" />
+        <rect x="215.03" y="245.03" width="4.95" height="4.95" />
+        <rect x="140.03" y="260.03" width="4.95" height="4.95" />
+        <rect x="185.03" y="260.03" width="4.95" height="4.95" />
+        <rect x="215.03" y="260.03" width="4.95" height="4.95" />
+        <rect x="125.03" y="275.03" width="4.95" height="4.95" />
+        <rect x="215.03" y="275.03" width="4.95" height="4.95" />
+        <rect x="245.03" y="275.03" width="4.95" height="4.95" />
+        <rect x="200.03" y="290.03" width="4.95" height="4.95" />
+        <rect x="140.03" y="320.03" width="4.95" height="4.95" />
       </svg>
-      <div class="tagline" id="tagline">small software, honestly made</div>
       <div class="domain">ainaive.com</div>
-      <svg class="seal" viewBox="0 0 64 64">
-        <path
-          d="M7 9.5 C 21 6.5, 43 6, 57 8.5 C 59.5 22, 59 41, 57 55.5 C 43 58.5, 20 58, 8.5 56 C 5.5 42, 5.5 23, 7 9.5 Z"
-          fill="currentColor"
-        ></path>
-        <g
-          stroke="#f7f3eb"
-          stroke-width="5.5"
-          stroke-linecap="round"
-          fill="none"
-        >
-          <circle cx="23.5" cy="37" r="7.5"></circle>
-          <path d="M31 29.5 V 44.5"></path>
-          <path d="M44 29.5 V 44.5"></path>
-        </g>
-        <circle cx="44" cy="19.5" r="3.4" fill="#f7f3eb"></circle>
-      </svg>
     </div>
     <script>
       const params = new URLSearchParams(location.search);
       if (params.get("locale") === "zh") {
         document.documentElement.lang = "zh-Hans";
-        document.getElementById("tagline").textContent = "小软件，认真做";
+        document.getElementById("tagline").textContent = "小软件，认真做。";
       }
     </script>
   </body>
