@@ -1,6 +1,6 @@
 # ADR 0001 — Astro static output, zero client JavaScript
 
-Date: 2026-07-06 · Status: accepted
+Date: 2026-07-06 · Status: accepted · Amended by: ADR 0004 (one inline theme script)
 
 ## Context
 

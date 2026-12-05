@@ -2,6 +2,7 @@
 import "../styles/global.css";
 
 import { type Locale, localePath, site, ui } from "../i18n/ui";
+import { themeScript } from "../lib/theme-script";
 
 interface Props {
   locale: Locale;
@@ -25,6 +26,8 @@ const ogImage = `${site.url}/og/og-${locale}.png`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* runs before first paint so a saved theme never flashes (ADR 0004) */}
+    <script is:inline set:html={themeScript} />
     <title>{pageTitle}</title>
     <meta name="description" content={t.meta.description} />
     <meta name="color-scheme" content="light dark" />

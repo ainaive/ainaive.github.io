@@ -47,6 +47,27 @@ const other = otherLocale(locale);
           ></path>
         </svg>
       </a>
+      <button
+        type="button"
+        class="icon-btn theme-toggle"
+        data-theme-toggle
+        aria-pressed="false"
+        aria-label={t.header.themeToggle}
+      >
+        <svg
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+        </svg>
+      </button>
       <a
         class="icon-btn lang"
         href={`${localePath(other)}/`}
@@ -110,6 +131,25 @@ const other = otherLocale(locale);
   .icon-btn:hover {
     opacity: 1;
     background: var(--ghost);
+  }
+
+  /* a real <button>, styled like the icon links beside it */
+  .theme-toggle {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  /* the toggle needs the theme script; without it the page follows the system */
+  :root:not([data-js]) .theme-toggle {
+    display: none;
+  }
+
+  /* the moon fills in while dark mode is on */
+  .theme-toggle[aria-pressed="true"] path {
+    fill: currentColor;
   }
 
   .lang {
