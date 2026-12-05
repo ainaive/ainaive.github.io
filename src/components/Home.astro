@@ -51,16 +51,20 @@ const t = ui[locale];
   }
 
   .hero-text {
+    /* the wordmark sizes itself against this column (cqi below) */
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
     gap: 22px;
   }
 
-  /* the wordmark is 5.4em wide and never wraps: these sizes keep it inside
-     its column at every width (the column is narrowest just above 900px) */
+  /* The wordmark is ~5.4em wide and never wraps, so it is sized from its
+     own column rather than the viewport or the root font size: it fits at
+     any width, zoom or enlarged default text. 5.5 leaves a hair of slack
+     for the fallback font before Doto loads. */
   h1 {
     font-family: var(--font-pixel);
-    font-size: clamp(4.5rem, 1rem + 6.6vw, 5.7rem);
+    font-size: min(5.75rem, 100cqi / 5.5);
     font-weight: 900;
     line-height: 0.95;
     letter-spacing: 0;
@@ -112,10 +116,6 @@ const t = ui[locale];
       gap: 40px;
       min-block-size: 0;
       padding-block: 40px 72px;
-    }
-
-    h1 {
-      font-size: clamp(3rem, 15vw, 5.75rem);
     }
 
     .tagline {
