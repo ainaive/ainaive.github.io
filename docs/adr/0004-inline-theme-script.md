@@ -17,7 +17,7 @@ The Fallen Pixel redesign puts a dark-mode toggle in the header. A visitor who w
 Option 3, under tight limits:
 
 - **One script, inline in `<head>`**, from a single constant in `src/lib/theme-script.ts`. It runs before first paint so a saved theme never flashes.
-- **Theme only.** It reads and writes one `localStorage` key, sets `data-theme` on `<html>` (CSS flips `color-scheme`; `light-dark()` does the rest), marks `data-js`, and keeps the button's `aria-pressed` in step. No network, no other DOM changes — a unit test bans `fetch`, `src`, `innerHTML` and friends, and caps it at 1.5 KB.
+- **Theme only.** It reads and writes one `localStorage` key, sets `data-theme` on `<html>` (CSS flips `color-scheme`; `light-dark()` does the rest), marks `data-js`, and keeps the button's `aria-pressed` in step. It re-reads the saved choice when a page comes back from the back/forward cache (`pageshow`) or another tab changes it (`storage`), so no open page holds a stale theme. No network, no other DOM changes — a unit test bans `fetch`, `src`, `innerHTML` and friends, and caps it at 1.5 KB.
 - **Allowed by hash.** The CSP in `public/_headers` names its SHA-256 in `script-src` — no `'unsafe-inline'`. A unit test fails with the new hash whenever the script changes.
 - **Progressive enhancement.** The toggle is hidden until the script runs (`:root:not([data-js])`). Without JS or storage the site follows the system setting exactly as before.
 - **A dist test asserts every page carries exactly this script and no other.**
