@@ -1,17 +1,17 @@
 ---
 /**
- * fig. 1 — the T, falling out. A 24×24 pixel T drawn at build time from a
- * fixed seed (src/lib/pixel-t.ts); the loose pixels under the stem fall on a
- * loop, and stay put for anyone who prefers reduced motion.
+ * The hero figure: a 24×24 pixel T drawn at build time from a fixed seed
+ * (src/lib/pixel-t.ts); the loose pixels under the stem fall on a loop, and
+ * stay put for anyone who prefers reduced motion. No caption: the wordmark
+ * and the manifesto beside it already say what it is.
  */
 import { buildPixelT, GRID } from "../lib/pixel-t";
 
 interface Props {
   label: string;
-  caption: string;
 }
 
-const { label, caption } = Astro.props;
+const { label } = Astro.props;
 
 /** one cell = 15 user units, so the CSS fall distances read as pixels */
 const CELL = 15;
@@ -46,15 +46,12 @@ const pixels = buildPixelT().map((cell) => {
       ))
     }
   </svg>
-  <figcaption>{caption}</figcaption>
 </figure>
 
 <style>
   .pixel-t {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
+    justify-content: center;
   }
 
   svg {
@@ -64,12 +61,6 @@ const pixels = buildPixelT().map((cell) => {
     block-size: auto;
     overflow: visible;
     fill: var(--accent);
-  }
-
-  figcaption {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--muted);
   }
 
   @media (prefers-reduced-motion: no-preference) {

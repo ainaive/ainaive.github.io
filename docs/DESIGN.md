@@ -12,7 +12,7 @@ The source design is the canvas "ainaive.com homepage redesign" (EN, 中文 and 
 
 - **Wordmark:** `AI NA IVE` in Doto (dot-matrix, weight 900), with **three accent pixels** of falling size scattered in the gap where the T was (`src/components/Wordmark.astro`). Screen readers hear "AI Naive" from a visually hidden span; the letters and the gap are `aria-hidden`.
 - **Logo mark:** a 5×7 pixel T in the accent whose last stem pixel has already dropped (`src/components/LogoMark.astro`). It sits beside the words "AI Naive" in the header, and is the favicon and touch icon. It is decorative — it never stands alone as a link name.
-- **Hero figure (fig. 1):** a 24×24 pixel T coming apart, drawn at build time from a fixed seed (`src/lib/pixel-t.ts` → `src/components/PixelT.astro`, one inline SVG). Its bar thins toward the ends, its stem loosens toward the foot, and the pixels below the stem fall on a loop. Same drawing every build.
+- **Hero figure:** a 24×24 pixel T coming apart, drawn at build time from a fixed seed (`src/lib/pixel-t.ts` → `src/components/PixelT.astro`, one inline SVG). Its bar thins toward the ends, its stem loosens toward the foot, and the pixels below the stem fall on a loop. Same drawing every build. It carries no caption: the wordmark and the manifesto beside it already tell the joke, and a label would explain it a third time.
 
 ## Color tokens
 
@@ -38,7 +38,7 @@ There are no per-app colors: one accent keeps the sheet calm. Apps get their ide
 
 ## Typography
 
-- **Geist** (body, UI) and **Geist Mono** (numbers, kinds, meta facts, link and disclosure labels, captions) — SIL OFL, self-hosted latin-subset variable woff2, wght 400–600 and 400–500.
+- **Geist** (body, UI) and **Geist Mono** (numbers, kinds, meta facts, link and disclosure labels) — SIL OFL, self-hosted latin-subset variable woff2, wght 400–600 and 400–500.
 - **Doto** (display: wordmark, Latin tagline, shelf heading, ghost words, 404) — SIL OFL, self-hosted latin subset, wght 600–900.
 - All three together are ~57 KB. They are served from `/fonts` only — never Google Fonts (CSP, privacy, and it is unreachable from mainland China). `font-display: swap`; Geist and Doto are preloaded.
 - **Chinese: system sans fonts only.** No CJK webfont, ever (they are megabytes). Stack: `"Geist", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif`. Doto has no CJK glyphs, so every Doto element that can hold Chinese (tagline, shelf heading) switches to the sans stack under `:lang(zh-Hans)` at weight 600/700. Latin names and the wordmark stay in Latin fonts on both locales.
@@ -49,7 +49,7 @@ There are no per-app colors: one accent keeps the sheet calm. Apps get their ide
 
 - `max-inline-size: 65rem` (1040 px) shell with 24 px gutters.
 - **Header:** sticky, the page color at 82% over a 10 px backdrop blur. Logo left; GitHub icon, theme toggle, the other locale ("中" / "EN") and a hutu.si pill right. The pill hides at ≤ 900 px.
-- **Hero:** two columns (`1.1fr / 1fr`) — wordmark, tagline, manifesto and a "Browse the shelf ↓" link beside fig. 1. One column at ≤ 900 px.
+- **Hero:** two columns (`1.1fr / 1fr`) — wordmark, tagline, manifesto and a "Browse the shelf ↓" link beside the pixel T. One column at ≤ 900 px.
 - **The shelf is a sheet:** tiles in an `<ol>` grid sharing 1 px `--line` hairlines with **zero gaps**. 3 columns, 2 at ≤ 64rem, 1 at ≤ 40rem. A mono counter ("09 things · more in the works") sits in the shelf head.
 - **Tile anatomy:** mono `01` · kind row → name → tagline (muted) → a native `<details name>` disclosure holding the description and the meta facts as one mono line (exclusive accordion — one open at a time) → links pinned at the tile's foot, with More +/Less − at the foot's right edge. A ghost word in Doto sits behind the bottom-right corner. Open tiles fill with `--ghost` (and take no halftone — dots on grey can't keep 4.5:1); hover lays a 7 px accent halftone and tints the ghost word, both at `--hover-tint`.
 - **About ("Maker's mark"):** a mono label column beside one large sentence. **Footer:** a dark block with the motto in large type, the same motto in the other language under it, and a 2×2 link grid.
@@ -57,7 +57,7 @@ There are no per-app colors: one accent keeps the sheet calm. Apps get their ide
 
 ## Motion & interaction
 
-- Permitted motion: the falling pixels in fig. 1, the tile disclosure height (`::details-content` + `interpolate-size`; browsers without support toggle instantly), link opacity fades, and smooth in-page scrolling — all inside `@media (prefers-reduced-motion: no-preference)`. With reduced motion, the loose pixels hang in place.
+- Permitted motion: the falling pixels in the hero figure, the tile disclosure height (`::details-content` + `interpolate-size`; browsers without support toggle instantly), link opacity fades, and smooth in-page scrolling — all inside `@media (prefers-reduced-motion: no-preference)`. With reduced motion, the loose pixels hang in place.
 - Focus: `:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }`. Never remove outlines.
 - External links: trailing ↗ glyph, `rel="noopener"`, no `target="_blank"`.
 
