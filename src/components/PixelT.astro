@@ -1,0 +1,102 @@
+---
+/**
+ * fig. 1 — the T, falling out. A 24×24 pixel T drawn at build time from a
+ * fixed seed (src/lib/pixel-t.ts); the loose pixels under the stem fall on a
+ * loop, and stay put for anyone who prefers reduced motion.
+ */
+import { buildPixelT, GRID } from "../lib/pixel-t";
+
+interface Props {
+  label: string;
+  caption: string;
+}
+
+const { label, caption } = Astro.props;
+
+/** one cell = 15 user units, so the CSS fall distances read as pixels */
+const CELL = 15;
+const SIDE = GRID * CELL;
+const round = (n: number) => Math.round(n * 100) / 100;
+
+const pixels = buildPixelT().map((cell) => {
+  const edge = round(cell.size * CELL);
+  const inset = round((CELL - edge) / 2);
+  return {
+    x: cell.x * CELL + inset,
+    y: cell.y * CELL + inset,
+    edge,
+    falling: cell.falling,
+    style: cell.falling ? `animation-delay:${cell.delay}s` : undefined,
+  };
+});
+---
+
+<figure class="pixel-t">
+  <svg viewBox={`0 0 ${SIDE} ${SIDE}`} role="img" aria-label={label}>
+    {
+      pixels.map((p) => (
+        <rect
+          x={p.x}
+          y={p.y}
+          width={p.edge}
+          height={p.edge}
+          class={p.falling ? "fall" : undefined}
+          style={p.style}
+        />
+      ))
+    }
+  </svg>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .pixel-t {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  svg {
+    display: block;
+    inline-size: 360px;
+    max-inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+    fill: var(--accent);
+  }
+
+  figcaption {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fall {
+      animation: pixel-fall 2.8s cubic-bezier(0.5, 0, 0.9, 0.6) infinite;
+    }
+  }
+
+  @keyframes pixel-fall {
+    0% {
+      transform: translateY(-10px);
+      opacity: 0;
+    }
+
+    15% {
+      opacity: 1;
+    }
+
+    100% {
+      transform: translateY(34px);
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 900px) {
+    svg {
+      inline-size: 288px;
+    }
+  }
+</style>

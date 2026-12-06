@@ -2,7 +2,7 @@
 
 The storefront for **AI Naive**: "AI Native" with the T — the Technology — fallen out. An ordinary developer using AI tools to quietly ship one real thing after another. This repo is the static, bilingual (English / 简体中文) showcase that presents those apps.
 
-Built with Astro + strict TypeScript and hand-written CSS. Two runtime dependencies. The published site ships **zero client-side JavaScript**.
+Built with Astro + strict TypeScript and hand-written CSS. Two runtime dependencies. The published site ships **one tiny inline script** — it remembers the light/dark choice ([ADR 0004](docs/adr/0004-inline-theme-script.md)) — and no other client-side JavaScript.
 
 ## Quickstart
 
@@ -26,7 +26,7 @@ bun run verify    # the full quality gate — must be green before anything land
 
 - **App entries** — `src/content/apps/*.yaml`, one file per app. To add an app, read [docs/CONTENT.md](docs/CONTENT.md).
 - **All UI copy** — `src/i18n/ui.ts`, typed so English and Chinese cannot drift.
-- **The design system** — [docs/DESIGN.md](docs/DESIGN.md), the Paper & Seal brand book. It drives the CSS.
+- **The design system** — [docs/DESIGN.md](docs/DESIGN.md), the Fallen Pixel brand book. It drives the CSS.
 - **Decisions** — [docs/adr/](docs/adr/).
 
 ## Deploy
@@ -55,6 +55,6 @@ Worth the move if mainland-China reachability, per-branch preview deploys, or re
 
 ## Regenerating brand assets
 
-- **OG images** (`public/og/og-{en,zh}.png`): open `tools/og-template.html?locale=en` (and `?locale=zh`) in a browser at exactly 1200×630 and screenshot — or drive it headlessly with Playwright/Chrome against the `file://` URL.
-- **apple-touch-icon.png**: rasterize the seal (see `public/favicon.svg`) on a `#f7f3eb` background at 180×180.
-- **Font** (`public/fonts/newsreader-latin.woff2`): the latin-subset variable woff2 (wght 400–700, opsz 6–72) as served by Google Fonts for [Newsreader](https://github.com/productiontype/Newsreader); license in `public/fonts/OFL.txt`.
+- **OG images** (`public/og/og-{en,zh}.png`): open `tools/og-template.html?locale=en` (and `?locale=zh`) at exactly 1200×630 and screenshot. Headless Chrome does it in one line per locale: `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --user-data-dir="$(mktemp -d)" --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=3000 --screenshot=public/og/og-en.png "file://$PWD/tools/og-template.html?locale=en"`, run from the repo root (swap `en` for `zh` in both places for the Chinese image). The template's pixel T is a snapshot of `src/lib/pixel-t.ts` — regenerate it if that changes.
+- **apple-touch-icon.png**: the logo mark (see `public/favicon.svg`) in `#f2542d` on white at 180×180 — 18 px pixels, the 5×7 T centered with its top at y = 27.
+- **Fonts** (`public/fonts/{geist,geist-mono,doto}-latin.woff2`): the latin-subset variable woff2 files as served by the Google Fonts css2 API for [Geist and Geist Mono](https://github.com/vercel/geist-font) (wght 400–600 / 400–500) and [Doto](https://github.com/oliverlalan/Doto) (wght 600–900); licenses in `public/fonts/OFL.txt`.

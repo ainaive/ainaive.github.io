@@ -1,5 +1,9 @@
 name: hutu.si
 order: 9
+kind:
+  en: "personal site"
+  zh: "个人主页"
+ghost: card
 tagline:
   en: "A calling card, with an ink plum branch growing behind it."
   zh: "一张名片，背后长出一枝墨梅。"
@@ -13,9 +17,6 @@ description:
 meta:
   en: [Personal homepage, Zero dependencies, Generative art · Canvas]
   zh: [个人主页, 零依赖, 生成艺术 · Canvas]
-accent:
-  light: "#A63A2C"
-  dark: "#CC766C"
 links:
   live: https://hutu.si
   github: https://github.com/hutusi/hutu.si

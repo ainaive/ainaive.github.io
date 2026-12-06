@@ -11,7 +11,6 @@ interface Props {
 const { app, index, locale } = Astro.props;
 const t = ui[locale];
 const numeral = String(index + 1).padStart(2, "0");
-const accent = `--accent: light-dark(${app.accent.light}, ${app.accent.dark})`;
 
 const links = [
   app.links.live && { href: app.links.live, label: t.appLinks.live },
@@ -19,11 +18,12 @@ const links = [
 ].filter((l): l is { href: string; label: string } => Boolean(l));
 ---
 
-<li class="app-tile" style={accent}>
-  <span class="index" aria-hidden="true">{numeral}</span>
-  <h3 class="name">
-    <span lang="en">{app.name}</span>
-  </h3>
+<li class="app-tile">
+  <p class="kicker">
+    <span aria-hidden="true">{numeral}</span>
+    <span>{app.kind[locale]}</span>
+  </p>
+  <h3 class="name"><span lang="en">{app.name}</span></h3>
   <p class="tagline">{app.tagline[locale]}</p>
   {
     /* summary keeps a stable accessible name; the visible More/Less pair is
@@ -32,12 +32,10 @@ const links = [
   <details name="shelf-app">
     <summary>
       <span class="visually-hidden">{app.name} {t.appTile.detailsAria}</span>
-      <span class="label label-more" aria-hidden="true">
-        ▸ {t.appTile.more}
-      </span>
-      <span class="label label-less" aria-hidden="true">
-        ▾ {t.appTile.less}
-      </span>
+      <span class="label label-more" aria-hidden="true">{t.appTile.more} +</span
+      >
+      <span class="label label-less" aria-hidden="true">{t.appTile.less} −</span
+      >
     </summary>
     <div class="disclosure">
       <p class="desc">{app.description[locale]}</p>
@@ -46,85 +44,91 @@ const links = [
       </ul>
     </div>
   </details>
-  {
-    links.length > 0 && (
-      <nav class="links" aria-label={app.name}>
-        {links.map((link) => (
-          <a href={link.href} rel="noopener">
-            {link.label}
-            <span aria-hidden="true"> ↗</span>
-          </a>
-        ))}
-      </nav>
-    )
-  }
+  <div class="foot">
+    {
+      links.length > 0 && (
+        <nav class="links" aria-label={app.name}>
+          {links.map((link) => (
+            <a class="ink-link" href={link.href} rel="noopener">
+              {link.label}
+              <span aria-hidden="true"> ↗</span>
+            </a>
+          ))}
+        </nav>
+      )
+    }
+  </div>
+  <span class="ghost" aria-hidden="true" lang="en">{app.ghost}</span>
 </li>
 
 <style>
-  /* hairline borders come from the shelf's shared stamp-sheet rule */
+  /* hairline borders come from the shelf's shared sheet rule */
   .app-tile {
     position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    padding: var(--space-m);
+    gap: 10px;
+    min-block-size: 232px;
+    padding: 24px 24px 20px;
   }
 
-  .app-tile::before {
-    content: "";
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline: 0;
-    block-size: 2px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: 0 50%;
+  /* a halftone of accent dots — the pixels again, at rest. Text sits on
+     the dots, so their strength is the contrast-capped --hover-tint. */
+  .app-tile:hover {
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--accent) var(--hover-tint), transparent) 1px,
+      transparent 1.4px
+    );
+    background-size: 7px 7px;
   }
 
-  .app-tile:hover::before {
-    transform: scaleX(1);
+  /* an open tile is already marked by its fill; dots on the grey would
+     drop muted text below 4.5:1 at any visible tint */
+  .app-tile:has(details[open]) {
+    background-color: var(--ghost);
+    background-image: none;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .app-tile::before {
-      transition: transform 240ms ease;
-    }
-  }
-
-  .index {
-    font-size: var(--step-2);
-    font-weight: 500;
-    line-height: 1;
-    color: var(--accent);
-    font-variant-numeric: tabular-nums;
+  .kicker {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
   }
 
   .name {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75em;
-    flex-wrap: wrap;
-    margin-block-start: 0.6em;
-    font-size: var(--step-1);
-    font-weight: 500;
-    line-height: 1.2;
+    margin-block-start: 8px;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
   }
 
   .tagline {
-    margin-block-start: 0.5em;
-    font-weight: 500;
+    max-inline-size: 290px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
   }
 
-  details {
-    margin-block-start: 0.9em;
-  }
-
+  /* More/Less sits on the links row, at the tile's bottom-right corner */
   summary {
+    position: absolute;
+    inset-inline-end: 24px;
+    inset-block-end: 20px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 28px;
     list-style: none;
     cursor: pointer;
-    inline-size: fit-content;
     font-family: var(--font-mono);
-    font-size: var(--step--1);
-    color: var(--ink-muted);
+    font-size: 13px;
+    color: var(--muted);
   }
 
   summary::-webkit-details-marker {
@@ -132,7 +136,7 @@ const links = [
   }
 
   summary:hover {
-    color: var(--accent);
+    color: var(--fg);
   }
 
   details[open] .label-more,
@@ -143,29 +147,34 @@ const links = [
   /* padding, not child margins — margins would collapse out of
      ::details-content and make the height transition jump */
   .disclosure {
-    padding-block-start: 0.75em;
+    padding-block-start: 6px;
   }
 
   .desc {
-    color: var(--ink-muted);
+    max-inline-size: 680px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  :root:lang(zh-Hans) .desc {
+    line-height: 1.8;
   }
 
   .meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4em 0;
+    gap: 0.3em 0;
     list-style: none;
-    margin-block-start: 0.9em;
+    margin-block-start: 10px;
     padding: 0;
     font-family: var(--font-mono);
-    font-size: var(--step--1);
-    color: var(--ink-muted);
+    font-size: 12px;
+    color: var(--muted);
   }
 
   .meta li:not(:last-child)::after {
     content: "·";
     margin-inline: 0.7em;
-    opacity: 0.6;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -186,23 +195,53 @@ const links = [
     }
   }
 
+  .foot {
+    margin-block-start: auto;
+    padding-block-start: 8px;
+    /* leave room for the absolutely placed More/Less */
+    padding-inline-end: 5.5rem;
+    min-block-size: 36px;
+  }
+
   .links {
     display: flex;
-    gap: 1.5em;
-    align-items: baseline;
-    margin-block-start: auto;
-    padding-block-start: var(--space-s);
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    align-items: center;
+    min-block-size: 28px;
     font-family: var(--font-mono);
-    font-size: var(--step--1);
+    font-size: 13px;
   }
 
-  .links a {
-    text-decoration-color: color-mix(in oklab, var(--accent) 45%, transparent);
+  /* the word behind the tile: under everything but the tile's own fill */
+  .ghost {
+    position: absolute;
+    inset-inline-end: 16px;
+    inset-block-end: -14px;
+    z-index: -1;
+    font-family: var(--font-pixel);
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--ghost);
+    pointer-events: none;
+    user-select: none;
   }
 
-  .links a:hover {
-    color: var(--accent);
-    text-decoration-color: var(--accent);
+  /* More/Less and the links sit over the ghost word, so it takes the
+     same capped tint as the dots */
+  .app-tile:hover .ghost {
+    color: color-mix(in srgb, var(--accent) var(--hover-tint), var(--bg));
+  }
+
+  .app-tile:has(details[open]) .ghost {
+    color: var(--line);
+  }
+
+  @media (max-width: 900px) {
+    .app-tile {
+      min-block-size: 0;
+    }
   }
 
   @media print {

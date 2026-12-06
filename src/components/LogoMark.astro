@@ -1,0 +1,32 @@
+---
+/**
+ * The mark: a 5×7 pixel T whose last pixel has already dropped out of the
+ * stem. Decorative — it always sits beside the words "AI Naive".
+ * public/favicon.svg draws the same pixels; keep them in step.
+ */
+interface Props {
+  /** rendered height in px; width follows the 5:7 grid */
+  size?: number;
+}
+
+const { size = 21 } = Astro.props;
+---
+
+<svg
+  class="logo-mark"
+  width={(size * 5) / 7}
+  height={size}
+  viewBox="0 0 5 7"
+  aria-hidden="true"
+>
+  <path d="M0 0h5v1H0zM2 1h1v3H2zM2 5h1v1H2z" fill="currentColor"></path>
+</svg>
+
+<style>
+  .logo-mark {
+    display: block;
+    flex: none;
+    color: var(--accent);
+    shape-rendering: crispEdges;
+  }
+</style>

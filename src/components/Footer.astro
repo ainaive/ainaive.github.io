@@ -1,6 +1,13 @@
 ---
-import { type Locale, site, ui } from "../i18n/ui";
-import Seal from "./Seal.astro";
+import {
+  langTag,
+  type Locale,
+  localePath,
+  mottoInline,
+  otherLocale,
+  site,
+  ui,
+} from "../i18n/ui";
 
 interface Props {
   locale: Locale;
@@ -8,50 +15,105 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = ui[locale];
+const other = otherLocale(locale);
+const year = new Date().getFullYear();
 ---
 
-<footer>
+<footer class="site-footer">
   <div class="shell inner">
-    <p class="line">
-      <Seal size={22} label={t.footer.sealAria} />
-      <span>{t.footer.line}</span>
-    </p>
-    <nav aria-label={t.footer.links.github + " · " + t.footer.links.home}>
+    <div class="motto-block">
+      <p class="motto">
+        {
+          t.footer.motto.map((line, i) => (
+            <>
+              {i > 0 && <br />}
+              {line}
+            </>
+          ))
+        }
+      </p>
+      <p class="echo" lang={langTag(other)}>{mottoInline(other)}</p>
+    </div>
+    <nav aria-label={t.footer.navLabel}>
+      <a href="#shelf">{t.footer.links.shelf}</a>
       <a href={site.author.github} rel="noopener">
         {t.footer.links.github}<span aria-hidden="true"> ↗</span>
       </a>
+      <a
+        href={`${localePath(other)}/`}
+        lang={langTag(other)}
+        hreflang={langTag(other)}>{t.header.otherLocale.name}</a
+      >
       <a href={site.author.home} rel="noopener">
         {t.footer.links.home}<span aria-hidden="true"> ↗</span>
       </a>
+      <p class="copyright"><span lang="en">© {year} {site.name}</span></p>
     </nav>
   </div>
 </footer>
 
 <style>
-  footer {
-    border-block-start: 1px solid var(--rule);
+  /* always a dark block, whatever the page theme */
+  .site-footer {
+    overflow: hidden;
+    background: var(--footer-bg);
+    color: var(--footer-fg);
+    border-block-start: 1px solid var(--footer-line);
   }
 
   .inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-m);
-    flex-wrap: wrap;
-    padding-block: var(--space-l);
-    font-size: var(--step--1);
-    color: var(--ink-muted);
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 48px;
+    padding-block: 72px 48px;
   }
 
-  .line {
+  .motto-block {
     display: flex;
-    align-items: center;
-    gap: 0.75em;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .motto {
+    font-size: 52px;
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  :root:lang(zh-Hans) .motto {
+    letter-spacing: 0;
+  }
+
+  .echo {
+    max-inline-size: 440px;
+    color: var(--footer-muted);
   }
 
   nav {
-    display: flex;
-    gap: 1.5em;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+    align-content: start;
+  }
+
+  .copyright {
+    grid-column: span 2;
+    padding-block-start: 20px;
     font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--footer-muted);
+  }
+
+  @media (max-width: 900px) {
+    .inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+      padding-block: 56px 40px;
+    }
+
+    .motto {
+      font-size: 38px;
+    }
   }
 </style>

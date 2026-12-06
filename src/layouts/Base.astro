@@ -2,6 +2,7 @@
 import "../styles/global.css";
 
 import { type Locale, localePath, site, ui } from "../i18n/ui";
+import { themeScript } from "../lib/theme-script";
 
 interface Props {
   locale: Locale;
@@ -25,25 +26,34 @@ const ogImage = `${site.url}/og/og-${locale}.png`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* runs before first paint so a saved theme never flashes (ADR 0004) */}
+    <script is:inline set:html={themeScript} />
     <title>{pageTitle}</title>
     <meta name="description" content={t.meta.description} />
     <meta name="color-scheme" content="light dark" />
     <meta
       name="theme-color"
       media="(prefers-color-scheme: light)"
-      content="#f7f3eb"
+      content="#ffffff"
     />
     <meta
       name="theme-color"
       media="(prefers-color-scheme: dark)"
-      content="#201d18"
+      content="#0a0a0a"
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link
       rel="preload"
-      href="/fonts/newsreader-latin.woff2"
+      href="/fonts/geist-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/doto-latin.woff2"
       as="font"
       type="font/woff2"
       crossorigin

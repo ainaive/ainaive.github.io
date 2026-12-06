@@ -1,5 +1,9 @@
 name: Roma (babuban.com)
 order: 6
+kind:
+  en: "film site"
+  zh: "电影网站"
+ghost: cinema
 tagline:
   en: "A curated home for classic cinema."
   zh: "经典电影的策展之地。"
@@ -15,9 +19,6 @@ description:
 meta:
   en: [Web app · Next.js, Curated lists & pages]
   zh: [网页应用 · Next.js, 精选片单与专题]
-accent:
-  light: "#8B2E2E"
-  dark: "#DD7A6A"
 links:
   live: https://babuban.com
   github: https://github.com/hutusi/roma

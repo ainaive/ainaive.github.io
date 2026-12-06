@@ -1,5 +1,9 @@
 name: Mercury
 order: 5
+kind:
+  en: "web app"
+  zh: "网页应用"
+ghost: english
 tagline:
   en: "The AI English tutor that knows you."
   zh: "最懂你的 AI 英语私教。"
@@ -14,9 +18,6 @@ description:
 meta:
   en: [Web app, Six study modes, AI-graded writing & speaking]
   zh: [网页应用, 六种学习模式, AI 批改写作与口语]
-accent:
-  light: "#A93E26"
-  dark: "#E08063"
 links:
   live: https://mercury.ainaive.com
   github: https://github.com/hutusi/mercury

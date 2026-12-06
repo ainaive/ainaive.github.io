@@ -1,5 +1,9 @@
 name: Tiro
 order: 7
+kind:
+  en: "extension"
+  zh: "Chrome 扩展"
+ghost: later
 tagline:
   en: "A read-it-later pile that sorts itself."
   zh: "一个会自己整理的稍后读。"
@@ -14,9 +18,6 @@ description:
 meta:
   en: [Chrome extension · Astro, LLM summary & translation, Open source · MIT]
   zh: [Chrome 扩展 · Astro, LLM 摘要与翻译, 开源 · MIT]
-accent:
-  light: "#8F2F2F"
-  dark: "#D4736C"
 links:
   live: https://tiro.ainaive.com
   github: https://github.com/hutusi/tiro

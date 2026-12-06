@@ -1,5 +1,9 @@
 name: Janus
 order: 3
+kind:
+  en: "ci/cd"
+  zh: "CI/CD"
+ghost: ci
 tagline:
   en: "The good-enough CI/CD tool."
   zh: "够用就行的 CI/CD 工具。"
@@ -14,8 +18,5 @@ description:
 meta:
   en: [Single Go binary, Open source · MIT, No containers]
   zh: [单个 Go 二进制, 开源 · MIT, 无需容器]
-accent:
-  light: "#1565C0"
-  dark: "#64B5F6"
 links:
   github: https://github.com/hutusi/janus

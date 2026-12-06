@@ -4,9 +4,8 @@ import Base from "../layouts/Base.astro";
 import About from "./About.astro";
 import AppShelf from "./AppShelf.astro";
 import Footer from "./Footer.astro";
-import HandUnderline from "./HandUnderline.astro";
-import LangToggle from "./LangToggle.astro";
-import Seal from "./Seal.astro";
+import PixelT from "./PixelT.astro";
+import SiteHeader from "./SiteHeader.astro";
 import Wordmark from "./Wordmark.astro";
 
 interface Props {
@@ -18,17 +17,20 @@ const t = ui[locale];
 ---
 
 <Base locale={locale}>
-  <header class="shell site-header">
-    <Seal size={28} />
-    <LangToggle locale={locale} />
-  </header>
+  <SiteHeader locale={locale} />
 
   <main id="main" class="shell">
     <section class="hero">
-      <h1><Wordmark ariaName={t.hero.wordmarkAria} /></h1>
-      <HandUnderline />
-      <p class="tagline">{t.hero.tagline}</p>
-      <p class="manifesto">{t.hero.manifesto}</p>
+      <div class="hero-text">
+        <h1><Wordmark ariaName={t.hero.wordmarkAria} /></h1>
+        <p class="tagline">{t.hero.tagline}</p>
+        <p class="manifesto">{t.hero.manifesto}</p>
+        <a class="cta" href="#shelf">
+          {t.hero.cta}
+          <span class="arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+      <PixelT label={t.hero.figureAria} caption={t.hero.figureCaption} />
     </section>
 
     <AppShelf locale={locale} />
@@ -39,44 +41,85 @@ const t = ui[locale];
 </Base>
 
 <style>
-  .site-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-block: var(--space-m);
-  }
-
   .hero {
-    padding-block: var(--space-xl) 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+    min-block-size: 640px;
+    padding-block: 72px 96px;
   }
 
+  .hero-text {
+    /* the wordmark sizes itself against this column (cqi below) */
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  /* The wordmark is ~5.4em wide and never wraps, so it is sized from its
+     own column rather than the viewport or the root font size: it fits at
+     any width, zoom or enlarged default text. 5.5 leaves a hair of slack
+     for the fallback font before Doto loads. */
   h1 {
-    font-size: var(--step-4);
-    font-weight: 500;
-    line-height: 1.02;
-    letter-spacing: 0.01em;
-  }
-
-  .hero :global(.hand-underline) {
-    margin-block-start: 0.4rem;
+    font-family: var(--font-pixel);
+    font-size: min(5.75rem, 100cqi / 5.5);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: 0;
   }
 
   .tagline {
-    margin-block-start: var(--space-m);
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    letter-spacing: 0.08em;
-    color: var(--seal);
+    font-family: var(--font-pixel);
+    font-size: 44px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--muted);
+  }
+
+  /* Doto has no CJK glyphs — the Chinese tagline is set in the sans stack */
+  :root:lang(zh-Hans) .tagline {
+    font-family: var(--font-sans);
+    letter-spacing: 0;
   }
 
   .manifesto {
-    margin-block-start: var(--space-s);
-    max-inline-size: 34em;
-    font-size: var(--step-1);
-    line-height: 1.6;
+    max-inline-size: 500px;
+    font-size: 17px;
   }
 
-  :root:lang(zh-Hans) .manifesto {
-    line-height: 1.85;
+  .cta {
+    align-self: flex-start;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding-block: 4px 3px;
+    border-block-end: 1px solid var(--pill);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .cta:hover {
+    opacity: 1;
+    border-color: var(--fg);
+  }
+
+  .arrow {
+    color: var(--accent);
+  }
+
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+      min-block-size: 0;
+      padding-block: 40px 72px;
+    }
+
+    .tagline {
+      font-size: 32px;
+    }
   }
 </style>
