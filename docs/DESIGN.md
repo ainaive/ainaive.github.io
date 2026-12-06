@@ -68,3 +68,5 @@ There are no per-app colors: one accent keeps the sheet calm. Apps get their ide
 ## Voice
 
 Honest, plain, a little wry. No hype words (revolutionary, powerful, seamless, 赋能, 极致). Chinese copy is written, not translated — it should read as if it were the original. Both languages state what a thing _is_ and what it _does_, then stop.
+
+**Display lines take no closing period** — the tagline, the footer motto and headings, in both languages; prose keeps its full stops. A 。 at display size reads as a stray circle, Chinese headlines leave it out anyway, and the footer sets both mottos together, so English follows suit. Inner commas stay: they carry the rhythm ("Small software, honestly made", "无用之用，方为大用").
