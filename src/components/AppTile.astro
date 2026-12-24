@@ -221,6 +221,11 @@ const [primary] = links;
     cursor: pointer;
   }
 
+  /* an app with no links has no links row to hold More/Less: keep its place */
+  details:first-child {
+    padding-block-start: 44px;
+  }
+
   summary::-webkit-details-marker {
     display: none;
   }
