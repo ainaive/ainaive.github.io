@@ -3,7 +3,16 @@ order: 5
 kind:
   en: "web app"
   zh: "网页应用"
-ghost: english
+icon: |
+  .#######.
+  #########
+  ##.#.#.##
+  #########
+  #########
+  .#######.
+  ..##.....
+  .##......
+  .#.......
 tagline:
   en: "The AI English tutor that knows you."
   zh: "最懂你的 AI 英语私教。"
@@ -16,7 +25,7 @@ description:
     为中文母语职场人做的英语学习应用：从托业、雅思备考，到实用商务英语
     —— AI 批改写作与口语，还有全真计时模考。
 meta:
-  en: [Web app, Six study modes, AI-graded writing & speaking]
+  en: [Web app, six study modes, AI-graded writing & speaking]
   zh: [网页应用, 六种学习模式, AI 批改写作与口语]
 links:
   live: https://mercury.ainaive.com

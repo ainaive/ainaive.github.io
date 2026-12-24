@@ -3,7 +3,16 @@ order: 3
 kind:
   en: "ci/cd"
   zh: "CI/CD"
-ghost: ci
+icon: |
+  ..#####..
+  .#######.
+  ###...###
+  ##.....##
+  ##.....##
+  ##.....##
+  ##.....##
+  ##.....##
+  ##.....##
 tagline:
   en: "The good-enough CI/CD tool."
   zh: "够用就行的 CI/CD 工具。"
@@ -16,7 +25,7 @@ description:
     装在单个无依赖 Go 二进制里的自托管 CI/CD：流水线以宿主机进程直接运行 ——
     不要容器，极简执行；一个 webhook，一个调度器，一个看板。
 meta:
-  en: [Single Go binary, Open source · MIT, No containers]
+  en: [Single Go binary, open source · MIT, no containers]
   zh: [单个 Go 二进制, 开源 · MIT, 无需容器]
 links:
   github: https://github.com/hutusi/janus

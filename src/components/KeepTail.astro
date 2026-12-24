@@ -1,0 +1,15 @@
+---
+/** A sentence whose last few words never part (src/lib/tail.ts). */
+import type { Locale } from "../i18n/ui";
+import { splitTail } from "../lib/tail";
+
+interface Props {
+  text: string;
+  locale: Locale;
+}
+
+const { text, locale } = Astro.props;
+const [head, tail] = splitTail(text, locale);
+---
+
+{head}{tail && <span class="nowrap">{tail}</span>}

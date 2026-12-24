@@ -3,7 +3,16 @@ order: 7
 kind:
   en: "extension"
   zh: "Chrome 扩展"
-ghost: later
+icon: |
+  .#######.
+  .#######.
+  .#######.
+  .#######.
+  .#######.
+  .#######.
+  .###.###.
+  .##...##.
+  .#.....#.
 tagline:
   en: "A read-it-later pile that sorts itself."
   zh: "一个会自己整理的稍后读。"
@@ -16,7 +25,7 @@ description:
     在 Chrome 里剪下网页，它会以 Markdown 存进你自己的 GitHub 仓库；LLM
     替你摘要、打标签、译成中文，再由 Astro 站点把原文和译文并排发布。
 meta:
-  en: [Chrome extension · Astro, LLM summary & translation, Open source · MIT]
+  en: [Chrome extension · Astro, LLM summary & translation, open source · MIT]
   zh: [Chrome 扩展 · Astro, LLM 摘要与翻译, 开源 · MIT]
 links:
   live: https://tiro.ainaive.com

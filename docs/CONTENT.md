@@ -7,10 +7,19 @@ One app = one YAML file in `src/content/apps/`. Copy an existing file and edit. 
 ```yaml
 name: Mercury # Latin product name; rendered with lang="en" on zh pages
 order: 1 # position on the shelf (1 = top)
-kind: # a short category label, shown above the name in mono
+kind: # a short category label, shown beside the icon in mono
   en: "web app"
   zh: "网页应用"
-ghost: english # one short lowercase Latin word, drawn faintly behind the tile
+icon: | # 9×9 pixels: "#" is filled, "." is empty
+  .#######.
+  #########
+  ##.#.#.##
+  #########
+  #########
+  .#######.
+  ..##.....
+  .##......
+  .#.......
 tagline:
   en: "Start with the exam. End with the career."
   zh: "考试为始，职场为终"
@@ -18,19 +27,19 @@ description:
   en: "One or two plain sentences: what it is, what it does."
   zh: "一两句平实的话：它是什么，它能做什么。"
 meta: # exactly the small facts worth knowing, 2–4 items
-  en: [Web app, Six study modes, AI-graded writing & speaking]
+  en: [Web app, six study modes, AI-graded writing & speaking]
   zh: [网页应用, 六种学习模式, AI 批改写作与口语]
 links:
-  live: https://mercury.ainaive.com # optional
-  github: https://github.com/hutusi/mercury # optional
+  live: https://mercury.ainaive.com # optional; its address is the link text
+  github: https://github.com/hutusi/mercury # optional; the main link when there is no live site
 ```
 
 Rules the build enforces:
 
 - Every localized field needs **both** `en` and `zh`, non-empty. There is no fallback; a missing translation fails the build.
-- `ghost` is 1–8 lowercase Latin letters (or dots). It is decorative and never read aloud, and it's set in Doto, which has no CJK glyphs — so it stays Latin on both locales.
+- `icon` is exactly nine rows of nine, using only `#` and `.`, with at least one pixel. It is decorative and never read aloud.
 
-Apps don't carry colors: the whole site uses one accent (see `docs/DESIGN.md`). An app's identity on the shelf comes from its `kind` and ghost word — pick a ghost word that's the app's subject in one breath (`garden`, `cinema`, `voxel`), not its name.
+Apps don't carry colors: the whole site uses one accent (see `docs/DESIGN.md`). An app's identity on the shelf comes from its icon and `kind` — draw the app's subject in one breath (a sprout, a quill, a film frame), not its initial.
 
 ## Editing UI copy
 
@@ -41,5 +50,8 @@ All non-app strings (headings, manifesto, about, footer, meta descriptions) live
 - Parity of **quality**, not word-for-word translation. Write the Chinese as if it were the original (it may be). Idiom over fidelity.
 - Voice (both languages): honest, plain, a little wry. Say what the thing is and does; no hype vocabulary (revolutionary / seamless / 赋能 / 极致 / 重磅).
 - Chinese punctuation: full-width （，。「」）; keep Latin product names in Latin with `lang="en"` handled by components.
-- Descriptions: 1–2 sentences. Taglines: one line. Meta facts: 2–4 short noun phrases.
+- Descriptions: 1–2 sentences. Meta facts: 2–4 short noun phrases, shown as one comma-separated line — so in English only the first starts with a capital, unless it’s a name.
+- Taglines: at most two lines on a tile in English (~70 characters) and one in Chinese (~18). That is the room every tile reserves, so the rows line up.
+- YAML folds a line break into a space. In Chinese, never break a line right after a full-width mark (，。：) — the space shows.
+- The last few words of body copy stay on one line automatically. In `ui.ts`, a `|` moves where that tail starts: `small things that are |useless but fun.`
 - On the shelf, the tagline is always visible; description and meta facts sit behind the tile's "More" disclosure — so the tagline must stand on its own, and the description shouldn't repeat it.

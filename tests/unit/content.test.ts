@@ -6,7 +6,7 @@ const valid = {
   name: "Example",
   order: 1,
   kind: { en: "web app", zh: "网页应用" },
-  ghost: "thing",
+  icon: "##.....##\n".repeat(9),
   tagline: { en: "A thing.", zh: "一个东西。" },
   description: { en: "It does a thing.", zh: "它做一件事。" },
   meta: { en: ["Web app", "Fast"], zh: ["网页应用", "很快"] },
@@ -37,9 +37,18 @@ describe("appSchema", () => {
     expect(appSchema.safeParse(noZhKind).success).toBe(false);
   });
 
-  test("rejects a ghost word that is too long or not lowercase Latin", () => {
-    for (const ghost of ["", "Garden", "toolongword", "花园"]) {
-      expect(appSchema.safeParse({ ...valid, ghost }).success).toBe(false);
+  test("rejects an icon that isn't nine rows of nine pixels", () => {
+    const row = "##.....##";
+    for (const icon of [
+      "",
+      Array(8).fill(row).join("\n"),
+      Array(10).fill(row).join("\n"),
+      [...Array(8).fill(row), "#"].join("\n"),
+      [...Array(8).fill(row), "xx.....xx"].join("\n"),
+      // nothing drawn
+      Array(9).fill(".........").join("\n"),
+    ]) {
+      expect(appSchema.safeParse({ ...valid, icon }).success).toBe(false);
     }
   });
 

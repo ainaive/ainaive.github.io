@@ -101,24 +101,52 @@ describe("locales and language plumbing", () => {
   });
 });
 
+/** what a reader sees: scripts and tags removed */
+const visibleText = (html: string) =>
+  html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]*>/g, "");
+
+describe("copy", () => {
+  test("no source markup leaks into the page", () => {
+    for (const html of [enHtml, zhHtml]) {
+      // the tail mark (src/lib/tail.ts) and inline links (inline-links.ts)
+      expect(visibleText(html)).not.toMatch(/\||\]\(/);
+    }
+  });
+});
+
 describe("the shelf", () => {
   test.each(APP_NAMES)("%s appears on both locales", (name) => {
     expect(enHtml).toContain(name);
     expect(zhHtml).toContain(name);
   });
 
-  test("tiles disclose details natively, none pre-opened", () => {
+  test("tiles disclose details natively, each on its own, none pre-opened", () => {
     for (const html of [enHtml, zhHtml]) {
       expect(html).toContain("<details");
       expect(html).toContain("<summary");
-      // with name= grouping, a pre-opened tile would break the accordion
       expect(html).not.toMatch(/<details[^>]*\bopen\b/);
+      // a shared name= would make opening one tile close another
+      expect(html).not.toMatch(/<details[^>]*\bname=/);
     }
   });
 
   test("counts its apps on both locales", () => {
-    expect(enHtml).toMatch(/\b\d{2} things · more in the works/);
-    expect(zhHtml).toMatch(/\b\d{2} 件 · 更多在路上/);
+    const count = (html: string) => html.match(/<li class="app-tile"/g)!.length;
+    expect(visibleText(enHtml)).toContain(
+      `${count(enHtml)} things · more in the works`,
+    );
+    expect(visibleText(zhHtml)).toContain(`${count(zhHtml)} 件 · 更多在路上`);
+  });
+
+  test("a tile leads to the site, or to the source when there is none", () => {
+    for (const html of [enHtml, zhHtml]) {
+      expect(html).toMatch(
+        /<a class="name" href="https:\/\/mercury\.ainaive\.com"/,
+      );
+      expect(html).toMatch(
+        /<a class="name" href="https:\/\/github\.com\/hutusi\/janus"/,
+      );
+    }
   });
 });
 
