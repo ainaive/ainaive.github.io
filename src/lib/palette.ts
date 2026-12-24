@@ -8,21 +8,14 @@ export const palette = {
   bg: { light: "#FFFFFF", dark: "#0A0A0A" },
   fg: { light: "#0A0A0A", dark: "#F5F5F5" },
   muted: { light: "#666666", dark: "#A1A1A1" },
-  line: { light: "#EAEAEA", dark: "#242424" },
-  ghost: { light: "#F4F4F4", dark: "#161616" },
+  line: { light: "#E8E8E8", dark: "#262626" },
+  ghost: { light: "#FAFAFA", dark: "#121212" },
   pill: { light: "#E0E0E0", dark: "#333333" },
   footerBg: { light: "#0A0A0A", dark: "#111111" },
-  footerLine: { light: "#0A0A0A", dark: "#242424" },
-  /** Non-text marks only (pixels, arrows, halftone, focus) — never body text. */
+  footerLine: { light: "#0A0A0A", dark: "#262626" },
+  /** Non-text marks only (pixels, icons, arrows, underlines, focus) — never body text. */
   accent: { light: "#F2542D", dark: "#F2542D" },
 } as const;
-
-/**
- * How much accent a hover wash carries (the tile halftone and ghost word),
- * in percent. Muted text sits on top of both, so this is capped by contrast:
- * 18% keeps it at 4.6:1 on white; the canvas's 38% fell to 3.6:1.
- */
-export const hoverTint = 18;
 
 /** The footer is always a dark block, whatever the page theme. */
 export const footerInk = { fg: "#FAFAFA", muted: "#A1A1A1" } as const;
