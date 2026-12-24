@@ -149,10 +149,11 @@ const { label } = Astro.props;
       --sparse: 2px;
 
       margin-block: 0;
+      margin-inline-start: calc(-2 * var(--cell));
     }
   }
 
-  /* the narrowest phones: small enough to clear the link beside it */
+  /* the narrowest phones: small enough to fit beside the link */
   @media (max-width: 359px) {
     .pixel-t {
       --cell: 6px;

@@ -28,11 +28,11 @@ const t = ui[locale];
         <p class="manifesto">
           <KeepTail text={t.hero.manifesto} locale={locale} />
         </p>
-        <a class="cta" href="#shelf">
-          {t.hero.cta}
-          <span class="arrow" aria-hidden="true">↓</span>
-        </a>
       </div>
+      <a class="cta" href="#shelf">
+        {t.hero.cta}
+        <span class="arrow" aria-hidden="true">↓</span>
+      </a>
       <div class="hero-figure">
         <PixelT label={t.hero.figureAria} />
       </div>
@@ -49,6 +49,8 @@ const t = ui[locale];
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
+    /* the figure spans both rows; any height it adds goes under the link */
+    grid-template-rows: auto 1fr;
     column-gap: 48px;
     align-items: start;
     padding-block: 56px 40px;
@@ -90,6 +92,7 @@ const t = ui[locale];
   }
 
   .cta {
+    justify-self: start;
     display: inline-flex;
     gap: 8px;
     align-items: center;
@@ -106,6 +109,7 @@ const t = ui[locale];
   /* the figure's empty right-hand cells reach past the gutter: don't let
      them make the page scroll sideways */
   .hero-figure {
+    grid-area: 1 / 2 / span 2;
     overflow-x: clip;
   }
 
@@ -129,12 +133,19 @@ const t = ui[locale];
     }
   }
 
-  /* phones: the T hangs in the corner beside the link, not under it */
+  /* Phones: the T shares a row with the link. They are laid out together, not
+     overlapped, so no line break, engine or text size can put one over the
+     other; where both don't fit, the T drops below. */
   @media (max-width: 640px) {
     .hero {
-      position: relative;
-      display: block;
-      padding-block: 36px 124px;
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 12px;
+      padding-block: 36px 12px;
+    }
+
+    .hero-text {
+      flex: 0 0 100%;
     }
 
     h1 {
@@ -152,18 +163,9 @@ const t = ui[locale];
     }
 
     .hero-figure {
-      position: absolute;
-      inset-inline-end: 0;
-      inset-block-end: 12px;
-    }
-  }
-
-  /* On the artboard (390px) the last line stops short of the T. At most other
-     widths it can run right above it, so the text gets some clearance. */
-  @media (min-width: 360px) and (max-width: 389px),
-    (min-width: 400px) and (max-width: 640px) {
-    .hero {
-      padding-block-end: 136px;
+      /* two empty rows top the figure: lift its ink to 8px under the text */
+      margin-block-start: -8px;
+      margin-inline-start: auto;
     }
   }
 </style>
