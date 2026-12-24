@@ -46,8 +46,9 @@ const { label } = Astro.props;
     /* the T leaves two cells empty around it: pull the ink to the edges */
     margin: calc(-2 * var(--cell)) calc(-2 * var(--cell)) calc(-2 * var(--cell))
       0;
-    /* a sideways brush knocks pixels; an up-down swipe still scrolls */
-    touch-action: pan-y;
+    /* a sideways brush knocks pixels; up-down swipes still scroll, and
+       pinching still zooms */
+    touch-action: pan-y pinch-zoom;
   }
 
   svg {
