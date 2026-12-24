@@ -20,7 +20,7 @@ const en = {
     navLabel: "Site",
     github: "GitHub",
     themeToggle: "Dark mode",
-    otherLocale: { short: "中", name: "中文" },
+    otherLocale: "中文",
   },
   hero: {
     wordmarkAria: "AI Naive",
@@ -78,7 +78,7 @@ const zh = {
     navLabel: "站点",
     github: "GitHub",
     themeToggle: "深色模式",
-    otherLocale: { short: "EN", name: "English" },
+    otherLocale: "English",
   },
   hero: {
     wordmarkAria: "AI Naive",
@@ -132,8 +132,8 @@ type UiShape = {
     navLabel: string;
     github: string;
     themeToggle: string;
-    /** how this page names the other locale: short in the header, full in the footer */
-    otherLocale: { short: string; name: string };
+    /** the link to the other locale, in that locale's own language */
+    otherLocale: string;
   };
   hero: {
     wordmarkAria: string;
