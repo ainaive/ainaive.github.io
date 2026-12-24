@@ -4,6 +4,7 @@ import Base from "../layouts/Base.astro";
 import About from "./About.astro";
 import AppShelf from "./AppShelf.astro";
 import Footer from "./Footer.astro";
+import KeepTail from "./KeepTail.astro";
 import PixelT from "./PixelT.astro";
 import SiteHeader from "./SiteHeader.astro";
 import Wordmark from "./Wordmark.astro";
@@ -24,13 +25,17 @@ const t = ui[locale];
       <div class="hero-text">
         <h1><Wordmark ariaName={t.hero.wordmarkAria} /></h1>
         <p class="tagline">{t.hero.tagline}</p>
-        <p class="manifesto">{t.hero.manifesto}</p>
+        <p class="manifesto">
+          <KeepTail text={t.hero.manifesto} locale={locale} />
+        </p>
         <a class="cta" href="#shelf">
           {t.hero.cta}
           <span class="arrow" aria-hidden="true">↓</span>
         </a>
       </div>
-      <PixelT label={t.hero.figureAria} />
+      <div class="hero-figure">
+        <PixelT label={t.hero.figureAria} />
+      </div>
     </section>
 
     <AppShelf locale={locale} />
@@ -43,83 +48,122 @@ const t = ui[locale];
 <style>
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: 48px;
-    align-items: center;
-    min-block-size: 640px;
-    padding-block: 72px 96px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 48px;
+    align-items: start;
+    padding-block: 56px 40px;
   }
 
   .hero-text {
     /* the wordmark sizes itself against this column (cqi below) */
     container-type: inline-size;
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
   }
 
-  /* The wordmark is ~5.4em wide and never wraps, so it is sized from its
-     own column rather than the viewport or the root font size: it fits at
-     any width, zoom or enlarged default text. 5.5 leaves a hair of slack
+  /* The wordmark is ~5.4em wide and never wraps, so each size is capped by
+     its own column: it fits at any width or zoom. 5.5 leaves a hair of slack
      for the fallback font before Doto loads. */
   h1 {
     font-family: var(--font-pixel);
-    font-size: min(5.75rem, 100cqi / 5.5);
+    font-size: min(93px, 100cqi / 5.5);
     font-weight: 900;
-    line-height: 0.95;
+    line-height: 0.7;
     letter-spacing: 0;
   }
 
   .tagline {
-    font-family: var(--font-pixel);
-    font-size: 44px;
-    font-weight: 600;
-    line-height: 1.1;
+    margin-block-start: 32px;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.25;
     letter-spacing: -0.02em;
-    color: var(--muted);
   }
 
-  /* Doto has no CJK glyphs — the Chinese tagline is set in the sans stack */
   :root:lang(zh-Hans) .tagline {
-    font-family: var(--font-sans);
     letter-spacing: 0;
   }
 
   .manifesto {
-    max-inline-size: 500px;
+    max-inline-size: 520px;
+    margin-block-start: 14px;
     font-size: 17px;
+    color: var(--muted);
   }
 
   .cta {
-    align-self: flex-start;
     display: inline-flex;
     gap: 8px;
     align-items: center;
-    padding-block: 4px 3px;
-    border-block-end: 1px solid var(--pill);
+    min-block-size: 44px;
+    margin-block-start: 12px;
     font-size: 15px;
     font-weight: 500;
-  }
-
-  .cta:hover {
-    opacity: 1;
-    border-color: var(--fg);
   }
 
   .arrow {
     color: var(--accent);
   }
 
-  @media (max-width: 900px) {
+  /* the figure's empty right-hand cells reach past the gutter: don't let
+     them make the page scroll sideways */
+  .hero-figure {
+    overflow-x: clip;
+  }
+
+  .cta:hover .arrow {
+    transform: translateY(3px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .arrow {
+      transition: transform 200ms ease;
+    }
+  }
+
+  @media (max-width: 960px) {
     .hero {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 40px;
-      min-block-size: 0;
-      padding-block: 40px 72px;
+      column-gap: 24px;
+    }
+
+    h1 {
+      font-size: min(72px, 100cqi / 5.5);
+    }
+  }
+
+  /* phones: the T hangs in the corner beside the link, not under it */
+  @media (max-width: 640px) {
+    .hero {
+      position: relative;
+      display: block;
+      padding-block: 36px 124px;
+    }
+
+    h1 {
+      font-size: min(60px, 100cqi / 5.5);
     }
 
     .tagline {
-      font-size: 32px;
+      margin-block-start: 24px;
+      font-size: 24px;
+    }
+
+    .manifesto {
+      margin-block-start: 10px;
+      font-size: 16px;
+    }
+
+    .hero-figure {
+      position: absolute;
+      inset-inline-end: 0;
+      inset-block-end: 12px;
+    }
+  }
+
+  /* On the artboard (390px) the last line stops short of the T. At most other
+     widths it can run right above it, so the text gets some clearance. */
+  @media (min-width: 360px) and (max-width: 389px),
+    (min-width: 400px) and (max-width: 640px) {
+    .hero {
+      padding-block-end: 136px;
     }
   }
 </style>

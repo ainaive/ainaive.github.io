@@ -26,7 +26,7 @@ const en = {
     wordmarkAria: "AI Naive",
     tagline: "Small software, honestly made",
     manifesto:
-      "AI Naive is “AI Native” with the T — the Technology — fallen out. None of Big Tech’s Technology, no grand narrative, no pitch deck. Just an ordinary developer, coding with AI, quietly making small things that are useless but fun.",
+      "AI Naive is “AI Native” with the T — the Technology — fallen out. None of Big Tech’s Technology, no grand narrative, no pitch deck. Just an ordinary developer, coding with AI, quietly making small things that are |useless but fun.",
     cta: "Browse the shelf",
     figureAria: "A pixel letter T coming apart, its pixels falling away",
   },
@@ -84,7 +84,7 @@ const zh = {
     wordmarkAria: "AI Naive",
     tagline: "小软件，认真做",
     manifesto:
-      "AI Naive，请注意不是 AI Native，中间少了 T —— 技术(Technology)。这里没有大公司的技术，不讲宏大叙事，不做路演幻灯片，只是一个普通开发者，借助 AI 编程，安安静静地做出一些无用而有趣的东西。",
+      "AI Naive，请注意不是 AI Native，中间少了 T\u00a0——\u00a0技术(Technology)。这里没有大公司的技术，不讲宏大叙事，不做路演幻灯片，只是一个普通开发者，借助 AI 编程，安安静静地做出一些|无用而有趣的东西。",
     cta: "看看架上",
     figureAria: "一个像素字母 T 正在散开，像素纷纷掉落",
   },
