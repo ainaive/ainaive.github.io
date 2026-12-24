@@ -20,9 +20,10 @@ const pixel = (x: number, y: number) => {
 
 /**
  * Runs the real script against a fake figure whose cells are 10px, placed
- * 100px in from the corner of the window.
+ * 100px in from the corner of the window. `calm` is the visitor's
+ * reduced-motion setting.
  */
-const boot = () => {
+const boot = ({ calm = false } = {}) => {
   const cells = Array.from({ length: GRID * GRID }, (_, i) =>
     pixel(i % GRID, Math.floor(i / GRID)),
   );
@@ -42,14 +43,20 @@ const boot = () => {
     addEventListener: (type: string, listener: (event: object) => void) =>
       listeners.set(type, listener),
   };
-  new Function("document", knockScript)({ querySelector: () => figure });
+  new Function("document", "matchMedia", knockScript)(
+    { querySelector: () => figure },
+    (query: string) => ({
+      matches: calm && query === "(prefers-reduced-motion: reduce)",
+    }),
+  );
   return {
     asked,
     at: (x: number, y: number) => cells[y * GRID + x]!,
     /** point at the middle of a cell */
     point: (type: string, x: number, y: number) =>
       listeners.get(type)!({ clientX: 105 + x * 10, clientY: 105 + y * 10 }),
-    end: (target: object) => listeners.get("animationend")!({ target }),
+    /** the browser reports a pixel's animation as over, or cut short */
+    settle: (type: string, target: object) => listeners.get(type)!({ target }),
     knocked: () => cells.filter((c) => c.classes.has("knock")).length,
   };
 };
@@ -107,13 +114,23 @@ describe("the knock script (ADR 0005)", () => {
     expect(boot().asked).toBe("rect:not(.fall)");
   });
 
-  test("a pixel can be knocked again once it has grown back", () => {
-    const t = boot();
+  test.each(["animationend", "animationcancel"])(
+    "a pixel can be knocked again after %s",
+    (type) => {
+      const t = boot();
+      t.point("pointermove", 10, 5);
+      t.settle(type, t.at(10, 5));
+      expect(t.at(10, 5).classes.has("knock")).toBe(false);
+      t.point("pointermove", 10, 5);
+      expect(t.at(10, 5).classes.has("knock")).toBe(true);
+    },
+  );
+
+  test("under reduced motion it leaves nothing behind to play later", () => {
+    const t = boot({ calm: true });
     t.point("pointermove", 10, 5);
-    t.end(t.at(10, 5));
-    expect(t.at(10, 5).classes.has("knock")).toBe(false);
-    t.point("pointermove", 10, 5);
-    expect(t.at(10, 5).classes.has("knock")).toBe(true);
+    t.point("pointerdown", 10, 5);
+    expect(t.knocked()).toBe(0);
   });
 
   test("stays tiny", () => {

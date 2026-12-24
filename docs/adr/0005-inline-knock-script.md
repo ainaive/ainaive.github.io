@@ -17,7 +17,7 @@ Options considered:
 Option 3, under the same limits as the theme script:
 
 - **One script, inline beside the figure**, from a single constant in `src/lib/knock-script.ts`. Only the two homepages have the figure, so only they carry it; the 404 page keeps the theme script alone.
-- **One job.** On `pointermove` and `pointerdown` it adds a `knock` class to pixels within 1.3 cells of the pointer, and it removes the class when their animation ends. No network, no storage, no other DOM changes — a unit test bans the usual APIs and caps the script at 1.25 KB, and others run it against a fake figure.
+- **One job.** On `pointermove` and `pointerdown` it adds a `knock` class to pixels within 1.3 cells of the pointer, and it removes the class when their animation ends or is cancelled. Under reduced motion it does nothing, so no classes pile up to play later. No network, no storage, no other DOM changes — a unit test bans the usual APIs and caps the script at 1.25 KB, and others run it against a fake figure.
 - **The motion is CSS**, inside `prefers-reduced-motion: no-preference`, like the falling pixels. With reduced motion nothing moves.
 - **Allowed by hash.** `script-src` in `public/_headers` now names two SHA-256 hashes — still no `'unsafe-inline'`. A unit test fails with the new hash whenever either script changes.
 - **Purely decorative.** Without JavaScript the T is drawn the same and its loose pixels still fall.
