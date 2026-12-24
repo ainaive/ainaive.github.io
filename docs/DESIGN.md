@@ -2,7 +2,7 @@
 
 This document drives the CSS, not the other way around. If a visual decision isn't recorded here, it isn't a decision yet. Read this before touching `src/styles/global.css` or adding a component.
 
-The source design is the canvas "ainaive.com homepage redesign" (EN, 中文 and phone artboards). Fallen Pixel replaced the earlier Paper & Seal look (ivory paper, Newsreader serif, a cinnabar seal, one accent per app) in December 2026.
+The source design is the "Improved" page of the canvas "ainaive.com homepage redesign" (EN, 中文 and phone artboards at 1280 and 390 px). Fallen Pixel replaced the earlier Paper & Seal look in December 2026 and was tightened later that month: a smaller hero, pixel icons instead of numbers and ghost words, and a plain text header.
 
 ## The brand in one paragraph
 
@@ -12,7 +12,8 @@ The source design is the canvas "ainaive.com homepage redesign" (EN, 中文 and 
 
 - **Wordmark:** `AI NA IVE` in Doto (dot-matrix, weight 900), with **three accent pixels** of falling size scattered in the gap where the T was (`src/components/Wordmark.astro`). Screen readers hear "AI Naive" from a visually hidden span; the letters and the gap are `aria-hidden`.
 - **Logo mark:** a 5×7 pixel T in the accent whose last stem pixel has already dropped (`src/components/LogoMark.astro`). It sits beside the words "AI Naive" in the header, and is the favicon and touch icon. It is decorative — it never stands alone as a link name.
-- **Hero figure:** a 24×24 pixel T coming apart, drawn at build time from a fixed seed (`src/lib/pixel-t.ts` → `src/components/PixelT.astro`, one inline SVG). Its bar thins toward the ends, its stem loosens toward the foot, and the pixels below the stem fall on a loop. Same drawing every build. It carries no caption: the wordmark and the manifesto beside it already tell the joke, and a label would explain it a third time.
+- **Hero figure:** a 24×24 pixel T coming apart, drawn at build time from a fixed seed (`src/lib/pixel-t.ts` → `src/components/PixelT.astro`, one inline SVG). Its bar thins toward the ends, its stem loosens toward the foot, and the pixels below the stem fall on a loop. Same drawing every build. Each breakpoint sets its own cell and pixel sizes in whole px, so it stays crisp: 13 px cells with 11/7/5 px pixels, then 10 with 8/6/4, then 8 with 6/4/2. Brush it and pixels are knocked loose, then grow back (ADR 0005). It carries no caption: the wordmark and the manifesto beside it already tell the joke, and a label would explain it a third time.
+- **App icons:** 9×9 pixel drawings in the accent, 27 px on the tile, kept as text in each app's YAML (`src/lib/pixel-icon.ts`).
 
 ## Color tokens
 
@@ -23,47 +24,46 @@ Single source of truth: `src/lib/palette.ts`. `global.css` uses the same hex val
 | `--bg`        | `#FFFFFF` | `#0A0A0A` | page background                                      |
 | `--fg`        | `#0A0A0A` | `#F5F5F5` | text (19.8:1 / 18.2:1)                               |
 | `--muted`     | `#666666` | `#A1A1A1` | secondary text, labels, mono meta (5.7:1 / 7.7:1)    |
-| `--line`      | `#EAEAEA` | `#242424` | hairlines                                            |
-| `--ghost`     | `#F4F4F4` | `#161616` | open-tile fill, ghost words, hover wash              |
-| `--pill`      | `#E0E0E0` | `#333333` | pill borders, link underlines                        |
+| `--line`      | `#E8E8E8` | `#262626` | hairlines                                            |
+| `--ghost`     | `#FAFAFA` | `#121212` | tile hover fill                                      |
+| `--pill`      | `#E0E0E0` | `#333333` | quiet link underlines (404)                          |
 | `--footer-bg` | `#0A0A0A` | `#111111` | the footer block (dark in both themes)               |
 | `--footer-fg` | `#FAFAFA` | same      | footer text; `--footer-muted` `#A1A1A1` for its meta |
 | `--accent`    | `#F2542D` | same      | the one signal color — see the rule below            |
 
-**The accent rule.** `#F2542D` is 3.45:1 on white (5.7:1 on near-black) — fine for marks, not for words. It colors _non-text things only_: the pixels (wordmark, logo, hero, favicon), the CTA arrow, the tile hover halftone and ghost word, focus rings, and `::selection` (with `#0A0A0A` text on it, 5.7:1). It never sets body text, link text or labels. The test holds it to 3:1 (WCAG non-text) on every background it sits on.
+**The accent rule.** `#F2542D` is 3.45:1 on white (5.7:1 on near-black) — fine for marks, not for words. It colors _non-text things only_: the pixels (wordmark, logo, hero, app icons, favicon), arrows (the CTA and each tile's main link), the underline of the About link, focus rings, and `::selection` (with `#0A0A0A` text on it, 5.7:1). It never sets body text, link text or labels. The test holds it to 3:1 (WCAG non-text) on every background it sits on.
 
-**Hover washes are capped.** Where the accent is laid _under_ text — the tile halftone and the hovered ghost word — it is mixed at `--hover-tint` (18%, `hoverTint` in `palette.ts`), the most that keeps muted text at 4.5:1 (4.6:1 on white). The contrast test composites the wash and fails the build if the tint goes up. The canvas used 38% dots and a 30% ghost; both dropped muted text to ~3.6–4:1.
-
-There are no per-app colors: one accent keeps the sheet calm. Apps get their identity from their `kind` label and ghost word instead.
+There are no per-app colors: one accent keeps the sheet calm. Apps get their identity from their icon and `kind` label instead.
 
 ## Typography
 
-- **Geist** (body, UI) and **Geist Mono** (numbers, kinds, meta facts, link and disclosure labels) — SIL OFL, self-hosted latin-subset variable woff2, wght 400–600 and 400–500.
-- **Doto** (display: wordmark, Latin tagline, shelf heading, ghost words, 404) — SIL OFL, self-hosted latin subset, wght 600–900.
+- **Geist** (everything but the display pieces) and **Geist Mono** (the kind labels) — SIL OFL, self-hosted latin-subset variable woff2, wght 400–600 and 400–500.
+- **Doto** (display: wordmark, Latin shelf heading, 404), always at weight 900 — SIL OFL, self-hosted latin subset, wght 600–900.
 - All three together are ~57 KB. They are served from `/fonts` only — never Google Fonts (CSP, privacy, and it is unreachable from mainland China). `font-display: swap`; Geist and Doto are preloaded.
-- **Chinese: system sans fonts only.** No CJK webfont, ever (they are megabytes). Stack: `"Geist", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif`. Doto has no CJK glyphs, so every Doto element that can hold Chinese (tagline, shelf heading) switches to the sans stack under `:lang(zh-Hans)` at weight 600/700. Latin names and the wordmark stay in Latin fonts on both locales.
-- Sizes are set in px against the canvas, with one breakpoint at 900 px: wordmark ~90 → 59 px (sized from its own column with container units, `min(5.75rem, 100cqi / 5.5)`, so its non-wrapping ~5.4 em fits at any width, zoom or default text size), tagline 44 → 32, shelf heading 64 → 44, about 28 → 22, footer motto 52 → 38. Body 16 px, manifesto 17 px, tiles 15 px, mono labels 12–13 px.
+- **Chinese: system sans fonts only.** No CJK webfont, ever (they are megabytes). Stack: `"Geist", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif`. Doto has no CJK glyphs, so every Doto element that can hold Chinese (the shelf heading) switches to the sans stack under `:lang(zh-Hans)` at weight 600. Latin names and the wordmark stay in Latin fonts on both locales.
+- Sizes are set in px against the canvas, with breakpoints at 960 and 640 px: wordmark 93 → 72 → 60 px (never wider than its column: `min(93px, 100cqi / 5.5)`, so its non-wrapping ~5.4 em fits at any width or zoom), tagline 28 → 24 on phones, shelf heading 44 → 36 (Chinese 40 → 36), about 26 → 22, footer motto 44 → 36. Body 16 px, manifesto 17 → 16, app names 21, tiles 15, tile links and the count 14, facts 13, kind labels 12.
+- **Sentence tails stay together.** The last two words (four characters in Chinese) never wrap apart, so no line ends in a lone word or a stranded 。 (`src/lib/tail.ts`; copy can mark its own tail with `|`).
 - Chinese text: looser `line-height` (1.75 vs 1.6 for Latin body); never letter-space CJK; punctuation stays full-width.
 
 ## Layout
 
-- `max-inline-size: 65rem` (1040 px) shell with 24 px gutters.
-- **Header:** sticky, the page color at 82% over a 10 px backdrop blur. Logo left; GitHub icon, theme toggle, the other locale ("中" / "EN") and a hutu.si pill right. The pill hides at ≤ 900 px.
-- **Hero:** two columns (`1.1fr / 1fr`) — wordmark, tagline, manifesto and a "Browse the shelf ↓" link beside the pixel T. One column at ≤ 900 px.
-- **The shelf is a sheet:** tiles in an `<ol>` grid sharing 1 px `--line` hairlines with **zero gaps**. 3 columns, 2 at ≤ 64rem, 1 at ≤ 40rem. A mono counter ("09 things · more in the works") sits in the shelf head.
-- **Tile anatomy:** mono `01` · kind row → name → tagline (muted) → a native `<details name>` disclosure holding the description and the meta facts as one mono line (exclusive accordion — one open at a time) → links pinned at the tile's foot, with More +/Less − at the foot's right edge. A ghost word in Doto sits behind the bottom-right corner. Open tiles fill with `--ghost` (and take no halftone — dots on grey can't keep 4.5:1); hover lays a 7 px accent halftone and tints the ghost word, both at `--hover-tint`.
-- **About ("Maker's mark"):** a mono label column beside one large sentence. **Footer:** a dark block with the motto in large type, the same motto in the other language under it, and a 2×2 link grid.
-- `border-radius` only on round things (icon buttons, the pill). No shadows. Depth comes from `--ghost` fills and hairlines.
+- `max-inline-size: 65rem` (1040 px) shell with 24 px gutters. Everything you can click is at least 44 px tall, except a link inside a sentence.
+- **Header:** sticky, solid page color, one hairline under it. Logo left; GitHub, hutu.si, the other locale by its own name ("中文" / "English") and the theme toggle right, all in muted text that darkens on hover. Below 390 px the links close up; below 358 px hutu.si drops out (the footer has it).
+- **Hero:** two columns — wordmark, tagline, muted manifesto and a "Browse the shelf ↓" link, beside the pixel T. On phones (≤ 640 px) the T hangs in the bottom right corner beside the link instead of taking a row of its own. The artboard fixes this at 390 px; other phone widths add 12 px so text never touches the T, and below 360 px the T shrinks to clear the link.
+- **The shelf is a sheet:** tiles in an `<ol>` grid sharing 1 px `--line` hairlines with **zero gaps**. 3 columns, 2 at ≤ 960 px. On phones it becomes a plain ruled list: one column, no side borders, flush with the text. A count ("9 things · more in the works") sits on the heading's baseline; phones keep only "9 things".
+- **Tile anatomy:** icon left, kind right → name → tagline (muted, with room reserved for its longest case so rows line up) → an action row: the main link, "Source", and More +/Less − at the right edge → a native `<details>` disclosure that unfolds _below_ that row with the description and the facts as one muted line. Tiles open independently. The main link is the site's address, or "Source" when there is no site; the whole area above the action row leads to the same place. Hover fills the tile with `--ghost` (not on phones).
+- **About ("Maker's mark"):** one large sentence under a hairline; the label is there for assistive tech only. **Footer:** a dark block with the motto in large type, the same motto in the other language under it, and a 2×2 link grid. It grows to fill whatever a tall screen leaves over.
+- No `border-radius` (focus outlines are the exception) and no shadows. Depth comes from the `--ghost` fill and hairlines.
 
 ## Motion & interaction
 
-- Permitted motion: the falling pixels in the hero figure, the tile disclosure height (`::details-content` + `interpolate-size`; browsers without support toggle instantly), link opacity fades, and smooth in-page scrolling — all inside `@media (prefers-reduced-motion: no-preference)`. With reduced motion, the loose pixels hang in place.
-- Focus: `:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }`. Never remove outlines.
-- External links: trailing ↗ glyph, `rel="noopener"`, no `target="_blank"`.
+- Permitted motion: the falling and knocked pixels in the hero figure, the CTA arrow's 3 px nudge, the tile's hover fill and disclosure height (`::details-content` + `interpolate-size`; browsers without support toggle instantly), and smooth in-page scrolling — all inside `@media (prefers-reduced-motion: no-preference)`. With reduced motion, the loose pixels hang in place. Links change color on hover, or don't change at all; they never fade.
+- Focus: `:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }`, with the offset tuned where a target sits against an edge. Never remove an outline without drawing it somewhere better: a tile's name link shows its ring around the whole area it covers.
+- External links: `rel="noopener"`, no `target="_blank"`. The ↗ marks each tile's main link and nothing else.
 
 ## Theme
 
-`color-scheme: light dark` + `light-dark()` on every token, so the page follows the system by default. The header toggle overrides it: one hashed inline script (ADR 0004) stores the choice and sets `data-theme` on `<html>`, which only flips `color-scheme`. Without JS the toggle is hidden and the system wins. Both modes are first-class: check every change in both before committing. The footer is dark in both.
+`color-scheme: light dark` + `light-dark()` on every token, so the page follows the system by default. The header toggle overrides it: one hashed inline script (ADR 0004) stores the choice and sets `data-theme` on `<html>`, which only flips `color-scheme`. The button shows what you'd switch to: a moon in light mode, a sun in dark. Without JS the toggle is hidden and the system wins. Both modes are first-class: check every change in both before committing. The footer is dark in both.
 
 ## Voice
 
