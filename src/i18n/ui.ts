@@ -44,9 +44,9 @@ const en = {
     factSeparator: ", ",
   },
   about: {
-    heading: "Maker’s mark",
+    label: "Maker’s mark",
     body: [
-      "AI Naive is the maker’s mark of [hutusi](https://hutu.si) — fun things, made with AI.",
+      "AI Naive is the maker’s mark of [hutusi](https://hutu.si) — fun things, |made with AI.",
     ],
   },
   footer: {
@@ -102,9 +102,9 @@ const zh = {
     factSeparator: "，",
   },
   about: {
-    heading: "工坊印记",
+    label: "工坊印记",
     body: [
-      "AI Naive 是 [hutusi](https://hutu.si) 的工坊印记 —— 用 AI 做有趣的东西。",
+      "AI Naive 是 [hutusi](https://hutu.si) 的工坊印记 —— 用 AI 做|有趣的东西。",
     ],
   },
   footer: {
@@ -153,7 +153,8 @@ type UiShape = {
     /** joins an app's facts into one line */
     factSeparator: string;
   };
-  about: { heading: string; body: readonly string[] };
+  /** label names the section for assistive tech; it isn't shown */
+  about: { label: string; body: readonly string[] };
   footer: {
     /** the motto, one entry per display line */
     motto: readonly string[];
