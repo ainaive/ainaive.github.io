@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, test } from "bun:test";
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
+import { knockScript } from "../../src/lib/knock-script";
 import { themeScript } from "../../src/lib/theme-script";
 
 /**
@@ -47,18 +48,30 @@ describe("pages and platform assets exist", () => {
   });
 });
 
-describe("client JavaScript: the theme script and nothing else", () => {
-  test("every page carries exactly one script — the inline theme script", () => {
-    for (const html of [enHtml, zhHtml, notFoundHtml]) {
+describe("client JavaScript: two inline scripts and nothing else", () => {
+  test("every page has the theme script; only homepages add the knock script", () => {
+    for (const [html, expected] of [
+      [enHtml, [themeScript, knockScript]],
+      [zhHtml, [themeScript, knockScript]],
+      [notFoundHtml, [themeScript]],
+    ] as const) {
       const scripts = [
         ...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi),
       ];
-      expect(scripts).toHaveLength(1);
-      const [, attributes, body] = scripts[0]!;
-      // no src, no type="module" — just the bytes the CSP hash allows
-      expect(attributes!.trim()).toBe("");
-      expect(body).toBe(themeScript);
+      // no src, no type="module" — just the bytes the CSP hashes allow
+      expect(scripts.map(([, attributes]) => attributes!.trim())).toEqual(
+        expected.map(() => ""),
+      );
+      expect(scripts.map(([, , body]) => body!)).toEqual([...expected]);
     }
+  });
+
+  test("the CSP allows those two scripts by hash, and no others", async () => {
+    const sha = (script: string) =>
+      `'sha256-${new Bun.CryptoHasher("sha256").update(script).digest("base64")}'`;
+    expect(await read("_headers")).toContain(
+      `script-src ${sha(themeScript)} ${sha(knockScript)};`,
+    );
   });
 
   test("the theme toggle is a real button, hidden until the script runs", () => {

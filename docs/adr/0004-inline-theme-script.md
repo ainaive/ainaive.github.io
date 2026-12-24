@@ -1,6 +1,6 @@
 # ADR 0004 — One inline script for the theme choice
 
-Date: 2026-12-05 · Status: accepted · Amends: ADR 0001
+Date: 2026-12-05 · Status: accepted · Amends: ADR 0001 · Amended by: ADR 0005 (a second script, for the pixel T)
 
 ## Context
 

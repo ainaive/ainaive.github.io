@@ -2,7 +2,7 @@
 
 The storefront for **AI Naive**: "AI Native" with the T — the Technology — fallen out. An ordinary developer using AI tools to quietly ship one real thing after another. This repo is the static, bilingual (English / 简体中文) showcase that presents those apps.
 
-Built with Astro + strict TypeScript and hand-written CSS. Two runtime dependencies. The published site ships **one tiny inline script** — it remembers the light/dark choice ([ADR 0004](docs/adr/0004-inline-theme-script.md)) — and no other client-side JavaScript.
+Built with Astro + strict TypeScript and hand-written CSS. Two runtime dependencies. The published site ships **two tiny inline scripts** — one remembers the light/dark choice ([ADR 0004](docs/adr/0004-inline-theme-script.md)), one lets you knock pixels off the hero’s T ([ADR 0005](docs/adr/0005-inline-knock-script.md)) — and no other client-side JavaScript.
 
 ## Quickstart
 

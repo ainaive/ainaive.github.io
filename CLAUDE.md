@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-The AI Naive storefront — a static, bilingual (EN/中文) showcase at ainaive.com. Astro + strict TypeScript, Bun, hand-written CSS. The built site ships **one hashed inline theme script and no other client JavaScript** (ADR 0004); keep it that way.
+The AI Naive storefront — a static, bilingual (EN/中文) showcase at ainaive.com. Astro + strict TypeScript, Bun, hand-written CSS. The built site ships **two hashed inline scripts — the theme choice and the pixel T’s knock effect — and no other client JavaScript** (ADRs 0004, 0005); keep it that way.
 
 ## Verify gate
 
@@ -17,5 +17,5 @@ The AI Naive storefront — a static, bilingual (EN/中文) showcase at ainaive.
 
 - Conventional Commits; body explains the why. No Co-Authored-By trailers; no AI-attribution lines in PRs.
 - Two runtime dependencies (`astro`, `@astrojs/sitemap`) — adding a third needs a strong reason and an ADR.
-- No client JS beyond the theme script, no CJK webfonts, no third-party font hosts, no screenshots/images in app rows (see docs/adr/).
-- The accent `#F2542D` is for marks only (pixels, arrows, focus rings), never text — it's 3.45:1 on white.
+- No client JS beyond those two scripts, no CJK webfonts, no third-party font hosts, no screenshots/images in app rows (see docs/adr/).
+- The accent `#F2542D` is for marks only (pixels, icons, arrows, underlines, focus rings), never text — it's 3.45:1 on white.

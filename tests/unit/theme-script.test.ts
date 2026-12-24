@@ -73,8 +73,8 @@ describe("the theme script (ADR 0004)", () => {
     const scriptSrc = /script-src ([^;]*)/.exec(csp)?.[1] ?? "";
     expect(
       scriptSrc,
-      `update script-src in public/_headers to 'sha256-${hash}'`,
-    ).toBe(`'sha256-${hash}'`);
+      `update the theme script's hash in public/_headers to 'sha256-${hash}'`,
+    ).toContain(`'sha256-${hash}'`);
   });
 
   test("stays within its remit: no network, no other code", () => {
