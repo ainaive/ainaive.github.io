@@ -189,7 +189,12 @@ const [primary] = links;
     align-items: center;
     gap: 4px;
     min-block-size: 44px;
-    white-space: nowrap;
+  }
+
+  /* links wrap to a new line first; an address too long for a whole line
+     breaks, rather than run under More/Less */
+  .links a {
+    overflow-wrap: anywhere;
   }
 
   .links a:hover,
@@ -217,6 +222,7 @@ const [primary] = links;
     position: absolute;
     inset-block-start: 0;
     inset-inline-end: 0;
+    white-space: nowrap;
     list-style: none;
     cursor: pointer;
   }
