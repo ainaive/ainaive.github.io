@@ -116,13 +116,13 @@ const t = ui[locale];
     overflow-x: clip;
   }
 
-  .cta:hover .arrow {
-    transform: translateY(3px);
-  }
-
   @media (prefers-reduced-motion: no-preference) {
     .arrow {
       transition: transform 200ms ease;
+    }
+
+    .cta:hover .arrow {
+      transform: translateY(3px);
     }
   }
 
