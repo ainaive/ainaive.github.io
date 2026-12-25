@@ -12,14 +12,18 @@ interface Props {
 const { app, locale } = Astro.props;
 const t = ui[locale].appTile;
 
-/* A site is named by its address; an app with no site leads with its
-   repository. The first link is also where the tile itself goes. */
-const { live, github } = app.links;
+/* A site is named by its address; an app with no site leads with its download,
+   or else its repository. The first link is also where the tile itself goes.
+   A row has room for two; a third unfolds with the details. */
+const { live, download, github } = app.links;
 const links = [
   live && { href: live, label: new URL(live).host },
+  download && { href: download, label: t.download },
   github && { href: github, label: t.source },
 ].filter((l): l is { href: string; label: string } => Boolean(l));
 const [primary] = links;
+const row = links.slice(0, 2);
+const extra = links[2];
 ---
 
 <li class="app-tile">
@@ -53,9 +57,9 @@ const [primary] = links;
   </div>
   <div class="actions">
     {
-      links.length > 0 && (
+      row.length > 0 && (
         <nav class="links" aria-label={app.name}>
-          {links.map((link) => (
+          {row.map((link) => (
             <a
               class:list={{ primary: link === primary }}
               href={link.href}
@@ -87,6 +91,13 @@ const [primary] = links;
           <KeepTail text={app.description[locale]} locale={locale} />
         </p>
         <p class="facts">{app.meta[locale].join(t.factSeparator)}</p>
+        {
+          extra && (
+            <a class="extra" href={extra.href} rel="noopener">
+              {extra.label}
+            </a>
+          )
+        }
       </div>
     </details>
   </div>
@@ -185,6 +196,7 @@ const [primary] = links;
   }
 
   .links a,
+  .extra,
   summary {
     display: inline-flex;
     align-items: center;
@@ -199,6 +211,7 @@ const [primary] = links;
   }
 
   .links a:hover,
+  .extra:hover,
   summary:hover,
   .links .primary {
     color: var(--fg);
@@ -213,6 +226,7 @@ const [primary] = links;
   }
 
   .links a:focus-visible,
+  .extra:focus-visible,
   summary:focus-visible {
     outline-offset: 1px;
     border-radius: 4px;
@@ -264,6 +278,12 @@ const [primary] = links;
   .facts {
     font-size: 13px;
     line-height: 1.6;
+  }
+
+  /* 44px to tap, but spaced by its text like the lines above it */
+  .extra {
+    align-self: start;
+    margin-block: -11px;
   }
 
   @media (prefers-reduced-motion: no-preference) {

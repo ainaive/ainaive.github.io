@@ -31,8 +31,11 @@ meta: # exactly the small facts worth knowing, 2–4 items
   zh: [网页应用, 六种学习模式, AI 批改写作与口语]
 links:
   live: https://mercury.ainaive.com # optional; its address is the link text
-  github: https://github.com/hutusi/mercury # optional; the main link when there is no live site
+  download: https://github.com/hutusi/ovid/releases/latest # optional; for an app you install
+  github: https://github.com/hutusi/mercury # optional; the source
 ```
+
+Links always show in that order. The first is the main link: it gets the ↗, and the tile's icon, name and tagline lead there too. The row holds two links, which is all that fits on one line; a third unfolds with the details. Point `download` at `releases/latest`, so a new release needs no edit here.
 
 Rules the build enforces:
 

@@ -40,6 +40,7 @@ const en = {
     more: "More",
     less: "Less",
     detailsAria: "details",
+    download: "Download",
     source: "Source",
     factSeparator: ", ",
   },
@@ -98,6 +99,7 @@ const zh = {
     more: "展开",
     less: "收起",
     detailsAria: "详情",
+    download: "下载",
     source: "源码",
     factSeparator: "，",
   },
@@ -148,6 +150,8 @@ type UiShape = {
     more: string;
     less: string;
     detailsAria: string;
+    /** the latest release */
+    download: string;
     /** the repository link */
     source: string;
     /** joins an app's facts into one line */

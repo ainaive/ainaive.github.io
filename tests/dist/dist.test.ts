@@ -151,14 +151,60 @@ describe("the shelf", () => {
     expect(visibleText(zhHtml)).toContain(`${count(zhHtml)} 件 · 更多在路上`);
   });
 
-  test("a tile leads to the site, or to the source when there is none", () => {
+  /** a tile's links as [text, href]: its name, its row, and its details */
+  const tile = (html: string, app: string) => {
+    const li = html
+      .split('<li class="app-tile"')
+      .find((part) => new RegExp(`class="name"[^>]*>\\s*${app}\\s*<`).test(part))!
+      .split("</li>")[0]!;
+    const links = (part: string) =>
+      [...part.matchAll(/<a\s[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map(
+        ([, href, body]) => [visibleText(body!).trim(), href!],
+      );
+    const [lead, rest] = li.split("<nav");
+    const [row, details] = rest!.split("<details");
+    return { name: links(lead!), row: links(row!), details: links(details!) };
+  };
+  const repo = (app: string) => `https://github.com/hutusi/${app}`;
+
+  test("a tile leads to its site when it has one", () => {
     for (const html of [enHtml, zhHtml]) {
-      expect(html).toMatch(
-        /<a class="name" href="https:\/\/mercury\.ainaive\.com"/,
-      );
-      expect(html).toMatch(
-        /<a class="name" href="https:\/\/github\.com\/hutusi\/janus"/,
-      );
+      const { name, row } = tile(html, "Amytis");
+      expect(name).toEqual([["Amytis", "https://amytis.vercel.app"]]);
+      expect(row[0]).toEqual(["amytis.vercel.app↗", name[0]![1]!]);
+    }
+  });
+
+  test("without a site, it leads to the download, then the source", () => {
+    for (const [html, download, source] of [
+      [enHtml, "Download", "Source"],
+      [zhHtml, "下载", "源码"],
+    ] as const) {
+      for (const app of ["Ovid", "Janus"]) {
+        const release = `${repo(app.toLowerCase())}/releases/latest`;
+        expect(tile(html, app)).toEqual({
+          name: [[app, release]],
+          row: [
+            [`${download}↗`, release],
+            [source, repo(app.toLowerCase())],
+          ],
+          details: [],
+        });
+      }
+    }
+  });
+
+  test("a third link waits in the details, so the row stays on one line", () => {
+    for (const [html, download, source] of [
+      [enHtml, "Download", "Source"],
+      [zhHtml, "下载", "源码"],
+    ] as const) {
+      const { row, details } = tile(html, "Tiro");
+      expect(row).toEqual([
+        ["tiro.ainaive.com↗", "https://tiro.ainaive.com"],
+        [download, `${repo("tiro")}/releases/latest`],
+      ]);
+      expect(details).toEqual([[source, repo("tiro")]]);
     }
   });
 });

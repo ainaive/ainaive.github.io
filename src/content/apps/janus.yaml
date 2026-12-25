@@ -28,4 +28,5 @@ meta:
   en: [Single Go binary, open source · MIT, no containers]
   zh: [单个 Go 二进制, 开源 · MIT, 无需容器]
 links:
+  download: https://github.com/hutusi/janus/releases/latest
   github: https://github.com/hutusi/janus

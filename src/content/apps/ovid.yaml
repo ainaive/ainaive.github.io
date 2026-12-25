@@ -28,4 +28,5 @@ meta:
   en: [Desktop app · Tauri, inline WYSIWYG, Git built in]
   zh: [桌面应用 · Tauri, 行内所见即所得, 内置 Git]
 links:
+  download: https://github.com/hutusi/ovid/releases/latest
   github: https://github.com/hutusi/ovid

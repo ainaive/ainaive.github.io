@@ -60,8 +60,10 @@ describe("appSchema", () => {
     expect(appSchema.safeParse(lopsided).success).toBe(false);
   });
 
-  test("rejects non-https links", () => {
-    const httpLink = { ...valid, links: { live: "http://example.com" } };
-    expect(appSchema.safeParse(httpLink).success).toBe(false);
+  test.each(["live", "download", "github"])("%s must be https", (link) => {
+    const withLink = (url: string) =>
+      appSchema.safeParse({ ...valid, links: { [link]: url } }).success;
+    expect(withLink("https://example.com")).toBe(true);
+    expect(withLink("http://example.com")).toBe(false);
   });
 });

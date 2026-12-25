@@ -30,6 +30,8 @@ export const appSchema = z.object({
   links: z
     .object({
       live: z.url({ protocol: /^https$/ }).optional(),
+      /** The latest release, for an app you install. */
+      download: z.url({ protocol: /^https$/ }).optional(),
       github: z.url({ protocol: /^https$/ }).optional(),
     })
     .default({}),

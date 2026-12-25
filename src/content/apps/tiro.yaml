@@ -29,4 +29,5 @@ meta:
   zh: [Chrome 扩展 · Astro, LLM 摘要与翻译, 开源 · MIT]
 links:
   live: https://tiro.ainaive.com
+  download: https://github.com/hutusi/tiro/releases/latest
   github: https://github.com/hutusi/tiro
