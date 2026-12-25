@@ -60,6 +60,18 @@ describe("appSchema", () => {
     expect(appSchema.safeParse(lopsided).success).toBe(false);
   });
 
+  test("a site has one address for both languages, or one each", () => {
+    const live = (value: unknown) =>
+      appSchema.safeParse({ ...valid, links: { live: value } }).data?.links
+        .live;
+    const en = "https://example.com/en";
+    const zh = "https://example.com";
+    expect(live(zh)).toBe(zh);
+    expect(live({ en, zh })).toEqual({ en, zh });
+    expect(live({ en })).toBeUndefined();
+    expect(live({ en: "http://example.com/en", zh })).toBeUndefined();
+  });
+
   test.each(["live", "download", "github"])("%s must be https", (link) => {
     const withLink = (url: string) =>
       appSchema.safeParse({ ...valid, links: { [link]: url } }).success;

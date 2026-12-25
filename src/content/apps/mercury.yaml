@@ -28,5 +28,7 @@ meta:
   en: [Web app, six study modes, AI-graded writing & speaking]
   zh: [网页应用, 六种学习模式, AI 批改写作与口语]
 links:
-  live: https://mercury.ainaive.com
+  live:
+    en: https://mercury.ainaive.com/en
+    zh: https://mercury.ainaive.com
   github: https://github.com/hutusi/mercury

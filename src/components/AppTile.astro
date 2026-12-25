@@ -16,8 +16,9 @@ const t = ui[locale].appTile;
    or else its repository. The first link is also where the tile itself goes.
    A row has room for two; a third unfolds with the details. */
 const { live, download, github } = app.links;
+const home = typeof live === "string" ? live : live?.[locale];
 const links = [
-  live && { href: live, label: new URL(live).host },
+  home && { href: home, label: new URL(home).host },
   download && { href: download, label: t.download },
   github && { href: github, label: t.source },
 ].filter((l): l is { href: string; label: string } => Boolean(l));

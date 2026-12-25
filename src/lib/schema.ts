@@ -8,6 +8,8 @@ const l10n = z.object({
   zh: z.string().min(1),
 });
 
+const https = z.url({ protocol: /^https$/ });
+
 export const appSchema = z.object({
   name: z.string().min(1),
   order: z.number().int().positive(),
@@ -29,10 +31,11 @@ export const appSchema = z.object({
     }),
   links: z
     .object({
-      live: z.url({ protocol: /^https$/ }).optional(),
+      /** One address for both languages, or one each. */
+      live: z.union([https, z.object({ en: https, zh: https })]).optional(),
       /** The latest release, for an app you install. */
-      download: z.url({ protocol: /^https$/ }).optional(),
-      github: z.url({ protocol: /^https$/ }).optional(),
+      download: https.optional(),
+      github: https.optional(),
     })
     .default({}),
 });

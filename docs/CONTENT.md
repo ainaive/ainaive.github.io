@@ -30,12 +30,21 @@ meta: # exactly the small facts worth knowing, 2–4 items
   en: [Web app, six study modes, AI-graded writing & speaking]
   zh: [网页应用, 六种学习模式, AI 批改写作与口语]
 links:
-  live: https://mercury.ainaive.com # optional; its address is the link text
+  live: https://mercury.ainaive.com # optional; its host is the link text
   download: https://github.com/hutusi/ovid/releases/latest # optional; for an app you install
   github: https://github.com/hutusi/mercury # optional; the source
 ```
 
-Links always show in that order. The first is the main link: it gets the ↗, and the tile's icon, name and tagline lead there too. The row holds two links, which is all that fits on one line; a third unfolds with the details. Point `download` at `releases/latest`, so a new release needs no edit here.
+When a site has a page per language, give `live` one address each; only the host is shown, so the text stays short:
+
+```yaml
+links:
+  live:
+    en: https://mercury.ainaive.com/en
+    zh: https://mercury.ainaive.com
+```
+
+Links always show in that order: site, download, source. The first is the main link: it gets the ↗, and the tile's icon, name and tagline lead there too. The row holds two links, which is all that fits on one line; a third unfolds with the details. Point `download` at `releases/latest`, so a new release needs no edit here.
 
 Rules the build enforces:
 

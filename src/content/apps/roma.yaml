@@ -29,5 +29,7 @@ meta:
   en: [Web app · Next.js, curated lists & pages]
   zh: [网页应用 · Next.js, 精选片单与专题]
 links:
-  live: https://babuban.com
+  live:
+    en: https://babuban.com/en
+    zh: https://babuban.com
   github: https://github.com/hutusi/roma

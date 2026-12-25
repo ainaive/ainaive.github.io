@@ -175,6 +175,23 @@ describe("the shelf", () => {
     }
   });
 
+  test("the English page opens Mercury and Roma in English", () => {
+    for (const [app, host] of [
+      ["Mercury", "mercury.ainaive.com"],
+      ["Roma", "babuban.com"],
+    ] as const) {
+      for (const [html, href] of [
+        [enHtml, `https://${host}/en`],
+        [zhHtml, `https://${host}`],
+      ] as const) {
+        const { name, row } = tile(html, app);
+        expect(name).toEqual([[app, href]]);
+        // the address stays short either way
+        expect(row[0]).toEqual([`${host}↗`, href]);
+      }
+    }
+  });
+
   test("without a site, it leads to the download, then the source", () => {
     for (const [html, download, source] of [
       [enHtml, "Download", "Source"],
