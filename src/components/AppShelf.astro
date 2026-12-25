@@ -119,5 +119,10 @@ const apps = (await getCollection("apps"))
     ol > :global(li) {
       border-inline-end: 0;
     }
+
+    /* the line above About closes the list; a second one so near is noise */
+    ol > :global(li:last-child) {
+      border-block-end: 0;
+    }
   }
 </style>
