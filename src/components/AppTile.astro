@@ -179,8 +179,9 @@ const [primary] = links;
     display: flex;
     flex-wrap: wrap;
     column-gap: 16px;
-    /* leave room for the absolutely placed More/Less */
-    padding-inline-end: 62px;
+    /* leave room for the absolutely placed More/Less: 62px at 14px type, and
+       more when the text is enlarged */
+    padding-inline-end: calc(62em / 14);
   }
 
   .links a,
