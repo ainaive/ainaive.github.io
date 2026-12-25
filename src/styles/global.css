@@ -73,7 +73,9 @@
   --font-pixel: "Doto", "Geist Mono", ui-monospace, monospace;
 
   --shell: 65rem;
-  --gutter: 1.5rem;
+  /* px, like the type: in rem the margins grew with the browser's font size
+     while the text didn't, which only took room away from it */
+  --gutter: 24px;
 }
 
 :root[data-theme="light"] {

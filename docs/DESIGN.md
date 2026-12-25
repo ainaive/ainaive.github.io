@@ -47,7 +47,7 @@ There are no per-app colors: one accent keeps the sheet calm. Apps get their ide
 
 ## Layout
 
-- `max-inline-size: 65rem` (1040 px) shell with 24 px gutters. Everything you can click is at least 44 px tall, except a link inside a sentence.
+- `max-inline-size: 65rem` (1040 px) shell with 24 px gutters (in px, like the type, so a larger browser font size doesn't squeeze the content). Everything you can click is at least 44 px tall, except a link inside a sentence.
 - **Header:** sticky, solid page color, one hairline under it. Logo left; GitHub, hutu.si, the other locale by its own name ("中文" / "English") and the theme toggle right, all in muted text that darkens on hover. Below 390 px the links close up; below 358 px hutu.si drops out (the footer has it).
 - **Hero:** two columns — wordmark, tagline, muted manifesto and a "Browse the shelf ↓" link, beside the pixel T. On phones (≤ 640 px) the T shares the link's row, at the right edge, instead of taking one of its own; where both don't fit (large text), it drops below. The artboard overlaps the two and tucks the T 16 px higher, which only works for one engine's line breaks: WebKit's last line ran into it. So they are laid out together here, and the T's pixels never touch the text or the link. The figure's empty top rows do reach 8 px over the link when the T drops below, so the link stays on top to keep its whole tap area. Below 360 px the T shrinks to stay beside the link.
 - **The shelf is a sheet:** tiles in an `<ol>` grid sharing 1 px `--line` hairlines with **zero gaps**. 3 columns, 2 at ≤ 960 px. On phones it becomes a plain ruled list: one column, no side borders, flush with the text. A count ("9 things · more in the works") sits on the heading's baseline; phones keep only "9 things".
