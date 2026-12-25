@@ -2,6 +2,7 @@
  * Every string the site renders, in both languages. `en` defines the shape;
  * `zh` is typed against it, so a missing translation is a compile error.
  * Voice rules live in docs/CONTENT.md — honest, plain, a little wry.
+ * A `|` in body copy marks a tail to keep on one line (src/lib/tail.ts).
  */
 
 export const locales = ["en", "zh"] as const;
@@ -19,34 +20,33 @@ const en = {
     navLabel: "Site",
     github: "GitHub",
     themeToggle: "Dark mode",
-    otherLocale: { short: "中", name: "中文" },
+    otherLocale: "中文",
   },
   hero: {
     wordmarkAria: "AI Naive",
     tagline: "Small software, honestly made",
     manifesto:
-      "AI Naive is “AI Native” with the T — the Technology — fallen out. None of Big Tech’s Technology, no grand narrative, no pitch deck. Just an ordinary developer, coding with AI, quietly making small things that are useless but fun.",
+      "AI Naive is “AI Native” with the T — the Technology — fallen out. None of Big Tech’s Technology, no grand narrative, no pitch deck. Just an ordinary developer, coding with AI, quietly making small things that are |useless but fun.",
     cta: "Browse the shelf",
     figureAria: "A pixel letter T coming apart, its pixels falling away",
   },
   shelf: {
     heading: "The shelf",
-    lede: "It might be useful, it might not — but it has to be fun, waiting for someone who shares your taste to find it.",
-    count: "things · more in the works",
-  },
-  appLinks: {
-    live: "Visit",
-    github: "Source",
+    lede: "It might be useful, it might not — but it has to be fun, waiting for someone who shares your taste |to find it.",
+    count: "things",
+    more: "more in the works",
   },
   appTile: {
     more: "More",
     less: "Less",
     detailsAria: "details",
+    source: "Source",
+    factSeparator: ", ",
   },
   about: {
-    heading: "Maker’s mark",
+    label: "Maker’s mark",
     body: [
-      "AI Naive is the maker’s mark of [hutusi](https://hutu.si) — fun things, made with AI.",
+      "AI Naive is the maker’s mark of [hutusi](https://hutu.si) — fun things, |made with AI.",
     ],
   },
   footer: {
@@ -78,34 +78,33 @@ const zh = {
     navLabel: "站点",
     github: "GitHub",
     themeToggle: "深色模式",
-    otherLocale: { short: "EN", name: "English" },
+    otherLocale: "English",
   },
   hero: {
     wordmarkAria: "AI Naive",
     tagline: "小软件，认真做",
     manifesto:
-      "AI Naive，请注意不是 AI Native，中间少了 T —— 技术(Technology)。这里没有大公司的技术，不讲宏大叙事，不做路演幻灯片，只是一个普通开发者，借助 AI 编程，安安静静地做出一些无用而有趣的东西。",
+      "AI Naive，请注意不是 AI Native，中间少了 T\u00a0——\u00a0技术(Technology)。这里没有大公司的技术，不讲宏大叙事，不做路演幻灯片，只是一个普通开发者，借助 AI 编程，安安静静地做出一些|无用而有趣的东西。",
     cta: "看看架上",
     figureAria: "一个像素字母 T 正在散开，像素纷纷掉落",
   },
   shelf: {
     heading: "架上",
-    lede: "这些软件可能有用，也可能无用，但一定要有趣，等待品味相投的你来发现。",
-    count: "件 · 更多在路上",
-  },
-  appLinks: {
-    live: "访问",
-    github: "源码",
+    lede: "这些软件可能有用，也可能无用，但一定要有趣，等待品味相投的|你来发现。",
+    count: "件",
+    more: "更多在路上",
   },
   appTile: {
     more: "展开",
     less: "收起",
     detailsAria: "详情",
+    source: "源码",
+    factSeparator: "，",
   },
   about: {
-    heading: "工坊印记",
+    label: "工坊印记",
     body: [
-      "AI Naive 是 [hutusi](https://hutu.si) 的工坊印记 —— 用 AI 做有趣的东西。",
+      "AI Naive 是 [hutusi](https://hutu.si) 的工坊印记 —— 用 AI 做|有趣的东西。",
     ],
   },
   footer: {
@@ -133,8 +132,8 @@ type UiShape = {
     navLabel: string;
     github: string;
     themeToggle: string;
-    /** how this page names the other locale: short in the header, full in the footer */
-    otherLocale: { short: string; name: string };
+    /** the link to the other locale, in that locale's own language */
+    otherLocale: string;
   };
   hero: {
     wordmarkAria: string;
@@ -143,11 +142,19 @@ type UiShape = {
     cta: string;
     figureAria: string;
   };
-  /** count follows the zero-padded app count, e.g. "09 things · …" */
-  shelf: { heading: string; lede: string; count: string };
-  appLinks: { live: string; github: string };
-  appTile: { more: string; less: string; detailsAria: string };
-  about: { heading: string; body: readonly string[] };
+  /** reads "9 things · more in the works"; phones show only the count */
+  shelf: { heading: string; lede: string; count: string; more: string };
+  appTile: {
+    more: string;
+    less: string;
+    detailsAria: string;
+    /** the repository link */
+    source: string;
+    /** joins an app's facts into one line */
+    factSeparator: string;
+  };
+  /** label names the section for assistive tech; it isn't shown */
+  about: { label: string; body: readonly string[] };
   footer: {
     /** the motto, one entry per display line */
     motto: readonly string[];

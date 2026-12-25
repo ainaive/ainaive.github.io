@@ -9,19 +9,18 @@
 
 export const GRID = 24;
 
-/** Pixel sizes as a fraction of their cell — dense, medium, sparse. */
-const SIZES = { dense: 0.86, medium: 0.6, sparse: 0.33 } as const;
+/** How full a cell looks. PixelT.astro sets the pixel edge for each. */
+export type PixelSize = "dense" | "medium" | "sparse";
 
 /** One full fall cycle, in seconds (matches the CSS animation). */
-export const FALL_SECONDS = 2.8;
+export const FALL_SECONDS = 3.4;
 
 export type PixelCell = {
   /** column, 0–23 */
   x: number;
   /** row, 0–23 */
   y: number;
-  /** pixel edge as a fraction of its cell */
-  size: number;
+  size: PixelSize;
   /** below the stem, animated */
   falling: boolean;
   /** negative animation offset in seconds, so pixels fall out of step */
@@ -64,15 +63,15 @@ export const buildPixelT = (seed = 20261205): PixelCell[] => {
       }
 
       const v = density - rnd() * 0.34;
-      let size =
+      let size: PixelSize | undefined =
         v > 0.72
-          ? SIZES.dense
+          ? "dense"
           : v > 0.46
-            ? SIZES.medium
+            ? "medium"
             : v > 0.2
-              ? SIZES.sparse
-              : 0;
-      if (falling && rnd() > 0.55) size = 0;
+              ? "sparse"
+              : undefined;
+      if (falling && rnd() > 0.55) size = undefined;
       if (!size) continue;
 
       const delay = falling ? -Number((rnd() * FALL_SECONDS).toFixed(2)) : 0;

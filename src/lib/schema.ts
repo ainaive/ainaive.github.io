@@ -1,22 +1,22 @@
 import { z } from "astro/zod";
 
+import { PIXEL_ICON } from "./pixel-icon";
+
 /** Every localized field carries both languages — there is no fallback. */
 const l10n = z.object({
   en: z.string().min(1),
   zh: z.string().min(1),
 });
 
-/** A decorative Latin word drawn faintly behind a tile — short enough to fit. */
-export const GHOST_WORD = /^[a-z.]{1,8}$/;
-
 export const appSchema = z.object({
   name: z.string().min(1),
   order: z.number().int().positive(),
-  /** A short category label shown above the name, e.g. "web app". */
+  /** A short category label shown beside the icon, e.g. "web app". */
   kind: l10n,
-  ghost: z
+  /** The app's mark, drawn as text: see src/lib/pixel-icon.ts. */
+  icon: z
     .string()
-    .regex(GHOST_WORD, "ghost must be 1–8 lowercase Latin letters or dots"),
+    .regex(PIXEL_ICON, "icon must be 9 rows of 9, using only # and ."),
   tagline: l10n,
   description: l10n,
   meta: z

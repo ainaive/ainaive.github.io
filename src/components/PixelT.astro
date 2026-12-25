@@ -2,9 +2,15 @@
 /**
  * The hero figure: a 24×24 pixel T drawn at build time from a fixed seed
  * (src/lib/pixel-t.ts); the loose pixels under the stem fall on a loop, and
- * stay put for anyone who prefers reduced motion. No caption: the wordmark
- * and the manifesto beside it already say what it is.
+ * stay put for anyone who prefers reduced motion. Brushing a pointer across
+ * it knocks more loose (src/lib/knock-script.ts, ADR 0005). No caption: the
+ * wordmark and the manifesto beside it already say what it is.
+ *
+ * Pixels carry only their cell. CSS turns that into a position, so each
+ * breakpoint can pick a whole-pixel cell and edge and every size stays crisp;
+ * scaling one drawing with a viewBox would blur the two smaller ones.
  */
+import { knockScript } from "../lib/knock-script";
 import { buildPixelT, GRID } from "../lib/pixel-t";
 
 interface Props {
@@ -12,60 +18,75 @@ interface Props {
 }
 
 const { label } = Astro.props;
-
-/** one cell = 15 user units, so the CSS fall distances read as pixels */
-const CELL = 15;
-const SIDE = GRID * CELL;
-const round = (n: number) => Math.round(n * 100) / 100;
-
-const pixels = buildPixelT().map((cell) => {
-  const edge = round(cell.size * CELL);
-  const inset = round((CELL - edge) / 2);
-  return {
-    x: cell.x * CELL + inset,
-    y: cell.y * CELL + inset,
-    edge,
-    falling: cell.falling,
-    style: cell.falling ? `animation-delay:${cell.delay}s` : undefined,
-  };
-});
 ---
 
-<figure class="pixel-t">
-  <svg viewBox={`0 0 ${SIDE} ${SIDE}`} role="img" aria-label={label}>
+<figure class="pixel-t" style={`--grid:${GRID}`} data-pixel-t>
+  <svg role="img" aria-label={label}>
     {
-      pixels.map((p) => (
+      buildPixelT().map((p) => (
         <rect
-          x={p.x}
-          y={p.y}
-          width={p.edge}
-          height={p.edge}
-          class={p.falling ? "fall" : undefined}
-          style={p.style}
+          class:list={[p.size, { fall: p.falling }]}
+          style={`--x:${p.x};--y:${p.y}${p.falling ? `;animation-delay:${p.delay}s` : ""}`}
         />
       ))
     }
   </svg>
 </figure>
+<script is:inline set:html={knockScript} />
 
 <style>
   .pixel-t {
-    display: flex;
-    justify-content: center;
+    --cell: 13px;
+    --dense: 11px;
+    --medium: 7px;
+    --sparse: 5px;
+
+    inline-size: calc(var(--grid) * var(--cell));
+    block-size: calc(var(--grid) * var(--cell));
+    /* the T leaves two cells empty around it: pull the ink to the edges */
+    margin: calc(-2 * var(--cell)) calc(-2 * var(--cell)) calc(-2 * var(--cell))
+      0;
+    /* a sideways brush knocks pixels; up-down swipes still scroll, and
+       pinching still zooms */
+    touch-action: pan-y pinch-zoom;
   }
 
   svg {
     display: block;
-    inline-size: 360px;
-    max-inline-size: 100%;
-    block-size: auto;
+    inline-size: 100%;
+    block-size: 100%;
     overflow: visible;
     fill: var(--accent);
   }
 
+  rect {
+    x: calc(var(--x) * var(--cell) + (var(--cell) - var(--edge)) / 2);
+    y: calc(var(--y) * var(--cell) + (var(--cell) - var(--edge)) / 2);
+    width: var(--edge);
+    height: var(--edge);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .dense {
+    --edge: var(--dense);
+  }
+
+  .medium {
+    --edge: var(--medium);
+  }
+
+  .sparse {
+    --edge: var(--sparse);
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .fall {
-      animation: pixel-fall 2.8s cubic-bezier(0.5, 0, 0.9, 0.6) infinite;
+      animation: pixel-fall 3.4s cubic-bezier(0.5, 0, 0.9, 0.6) infinite;
+    }
+
+    .knock {
+      animation: pixel-knock 2.8s cubic-bezier(0.5, 0, 0.9, 0.6);
     }
   }
 
@@ -85,9 +106,60 @@ const pixels = buildPixelT().map((cell) => {
     }
   }
 
-  @media (max-width: 900px) {
-    svg {
-      inline-size: 288px;
+  /* drops out, leaves its cell empty for a second, then grows back */
+  @keyframes pixel-knock {
+    0% {
+      transform: none;
+      opacity: 1;
+    }
+
+    32% {
+      transform: translateY(130px);
+      opacity: 0;
+    }
+
+    33% {
+      transform: scale(0);
+      opacity: 1;
+    }
+
+    70% {
+      transform: scale(0);
+    }
+
+    100% {
+      transform: none;
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .pixel-t {
+      --cell: 10px;
+      --dense: 8px;
+      --medium: 6px;
+      --sparse: 4px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pixel-t {
+      --cell: 8px;
+      --dense: 6px;
+      --medium: 4px;
+      --sparse: 2px;
+
+      margin-block: 0;
+      margin-inline-start: calc(-2 * var(--cell));
+    }
+  }
+
+  /* the narrowest phones: small enough to fit beside the link */
+  @media (max-width: 359px) {
+    .pixel-t {
+      --cell: 6px;
+      --dense: 4px;
+      --medium: 3px;
     }
   }
 </style>

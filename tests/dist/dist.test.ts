@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, test } from "bun:test";
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
+import { knockScript } from "../../src/lib/knock-script";
 import { themeScript } from "../../src/lib/theme-script";
 
 /**
@@ -47,18 +48,30 @@ describe("pages and platform assets exist", () => {
   });
 });
 
-describe("client JavaScript: the theme script and nothing else", () => {
-  test("every page carries exactly one script — the inline theme script", () => {
-    for (const html of [enHtml, zhHtml, notFoundHtml]) {
+describe("client JavaScript: two inline scripts and nothing else", () => {
+  test("every page has the theme script; only homepages add the knock script", () => {
+    for (const [html, expected] of [
+      [enHtml, [themeScript, knockScript]],
+      [zhHtml, [themeScript, knockScript]],
+      [notFoundHtml, [themeScript]],
+    ] as const) {
       const scripts = [
         ...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi),
       ];
-      expect(scripts).toHaveLength(1);
-      const [, attributes, body] = scripts[0]!;
-      // no src, no type="module" — just the bytes the CSP hash allows
-      expect(attributes!.trim()).toBe("");
-      expect(body).toBe(themeScript);
+      // no src, no type="module" — just the bytes the CSP hashes allow
+      expect(scripts.map(([, attributes]) => attributes!.trim())).toEqual(
+        expected.map(() => ""),
+      );
+      expect(scripts.map(([, , body]) => body!)).toEqual([...expected]);
     }
+  });
+
+  test("the CSP allows those two scripts by hash, and no others", async () => {
+    const sha = (script: string) =>
+      `'sha256-${new Bun.CryptoHasher("sha256").update(script).digest("base64")}'`;
+    expect(await read("_headers")).toContain(
+      `script-src ${sha(themeScript)} ${sha(knockScript)};`,
+    );
   });
 
   test("the theme toggle is a real button, hidden until the script runs", () => {
@@ -101,24 +114,52 @@ describe("locales and language plumbing", () => {
   });
 });
 
+/** what a reader sees: scripts and tags removed */
+const visibleText = (html: string) =>
+  html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]*>/g, "");
+
+describe("copy", () => {
+  test("no source markup leaks into the page", () => {
+    for (const html of [enHtml, zhHtml]) {
+      // the tail mark (src/lib/tail.ts) and inline links (inline-links.ts)
+      expect(visibleText(html)).not.toMatch(/\||\]\(/);
+    }
+  });
+});
+
 describe("the shelf", () => {
   test.each(APP_NAMES)("%s appears on both locales", (name) => {
     expect(enHtml).toContain(name);
     expect(zhHtml).toContain(name);
   });
 
-  test("tiles disclose details natively, none pre-opened", () => {
+  test("tiles disclose details natively, each on its own, none pre-opened", () => {
     for (const html of [enHtml, zhHtml]) {
       expect(html).toContain("<details");
       expect(html).toContain("<summary");
-      // with name= grouping, a pre-opened tile would break the accordion
       expect(html).not.toMatch(/<details[^>]*\bopen\b/);
+      // a shared name= would make opening one tile close another
+      expect(html).not.toMatch(/<details[^>]*\bname=/);
     }
   });
 
   test("counts its apps on both locales", () => {
-    expect(enHtml).toMatch(/\b\d{2} things · more in the works/);
-    expect(zhHtml).toMatch(/\b\d{2} 件 · 更多在路上/);
+    const count = (html: string) => html.match(/<li class="app-tile"/g)!.length;
+    expect(visibleText(enHtml)).toContain(
+      `${count(enHtml)} things · more in the works`,
+    );
+    expect(visibleText(zhHtml)).toContain(`${count(zhHtml)} 件 · 更多在路上`);
+  });
+
+  test("a tile leads to the site, or to the source when there is none", () => {
+    for (const html of [enHtml, zhHtml]) {
+      expect(html).toMatch(
+        /<a class="name" href="https:\/\/mercury\.ainaive\.com"/,
+      );
+      expect(html).toMatch(
+        /<a class="name" href="https:\/\/github\.com\/hutusi\/janus"/,
+      );
+    }
   });
 });
 

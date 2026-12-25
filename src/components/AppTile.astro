@@ -1,142 +1,240 @@
 ---
 import { type Locale, ui } from "../i18n/ui";
+import { ICON_GRID, iconPath } from "../lib/pixel-icon";
 import type { App } from "../lib/schema";
+import KeepTail from "./KeepTail.astro";
 
 interface Props {
   app: App;
-  index: number;
   locale: Locale;
 }
 
-const { app, index, locale } = Astro.props;
-const t = ui[locale];
-const numeral = String(index + 1).padStart(2, "0");
+const { app, locale } = Astro.props;
+const t = ui[locale].appTile;
 
+/* A site is named by its address; an app with no site leads with its
+   repository. The first link is also where the tile itself goes. */
+const { live, github } = app.links;
 const links = [
-  app.links.live && { href: app.links.live, label: t.appLinks.live },
-  app.links.github && { href: app.links.github, label: t.appLinks.github },
+  live && { href: live, label: new URL(live).host },
+  github && { href: github, label: t.source },
 ].filter((l): l is { href: string; label: string } => Boolean(l));
+const [primary] = links;
 ---
 
 <li class="app-tile">
-  <p class="kicker">
-    <span aria-hidden="true">{numeral}</span>
-    <span>{app.kind[locale]}</span>
-  </p>
-  <h3 class="name"><span lang="en">{app.name}</span></h3>
-  <p class="tagline">{app.tagline[locale]}</p>
-  {
-    /* summary keeps a stable accessible name; the visible More/Less pair is
-      decorative and swapped in CSS — the open/closed state itself is native */
-  }
-  <details name="shelf-app">
-    <summary>
-      <span class="visually-hidden">{app.name} {t.appTile.detailsAria}</span>
-      <span class="label label-more" aria-hidden="true">{t.appTile.more} +</span
+  <div class="lead">
+    <p class="head">
+      <svg
+        class="icon"
+        width="27"
+        height="27"
+        viewBox={`0 0 ${ICON_GRID} ${ICON_GRID}`}
+        aria-hidden="true"
       >
-      <span class="label label-less" aria-hidden="true">{t.appTile.less} −</span
-      >
-    </summary>
-    <div class="disclosure">
-      <p class="desc">{app.description[locale]}</p>
-      <ul class="meta">
-        {app.meta[locale].map((fact) => <li>{fact}</li>)}
-      </ul>
-    </div>
-  </details>
-  <div class="foot">
+        <path d={iconPath(app.icon)} fill="currentColor"></path>
+      </svg>
+      <span class="kind">{app.kind[locale]}</span>
+    </p>
+    <h3 lang="en">
+      {
+        primary ? (
+          <a class="name" href={primary.href} rel="noopener">
+            {app.name}
+          </a>
+        ) : (
+          app.name
+        )
+      }
+    </h3>
+    <p class="tagline">
+      <KeepTail text={app.tagline[locale]} locale={locale} />
+    </p>
+  </div>
+  <div class="actions">
     {
       links.length > 0 && (
         <nav class="links" aria-label={app.name}>
           {links.map((link) => (
-            <a class="ink-link" href={link.href} rel="noopener">
+            <a
+              class:list={{ primary: link === primary }}
+              href={link.href}
+              rel="noopener"
+            >
               {link.label}
-              <span aria-hidden="true"> ↗</span>
+              {link === primary && (
+                <span class="arrow" aria-hidden="true">
+                  ↗
+                </span>
+              )}
             </a>
           ))}
         </nav>
       )
     }
+    {
+      /* summary keeps a stable accessible name; the visible More/Less pair is
+        decorative and swapped in CSS — the open/closed state itself is native */
+    }
+    <details>
+      <summary>
+        <span class="visually-hidden">{app.name} {t.detailsAria}</span>
+        <span class="label-more" aria-hidden="true">{t.more} +</span>
+        <span class="label-less" aria-hidden="true">{t.less} −</span>
+      </summary>
+      <div class="disclosure">
+        <p class="desc">
+          <KeepTail text={app.description[locale]} locale={locale} />
+        </p>
+        <p class="facts">{app.meta[locale].join(t.factSeparator)}</p>
+      </div>
+    </details>
   </div>
-  <span class="ghost" aria-hidden="true" lang="en">{app.ghost}</span>
 </li>
 
 <style>
   /* hairline borders come from the shelf's shared sheet rule */
   .app-tile {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    min-block-size: 232px;
-    padding: 24px 24px 20px;
+    --pad-block-start: 22px;
+    --pad-inline: 24px;
+
+    padding: var(--pad-block-start) var(--pad-inline) 10px;
   }
 
-  /* a halftone of accent dots — the pixels again, at rest. Text sits on
-     the dots, so their strength is the contrast-capped --hover-tint. */
   .app-tile:hover {
-    background-image: radial-gradient(
-      color-mix(in srgb, var(--accent) var(--hover-tint), transparent) 1px,
-      transparent 1.4px
-    );
-    background-size: 7px 7px;
+    background: var(--ghost);
   }
 
-  /* an open tile is already marked by its fill; dots on the grey would
-     drop muted text below 4.5:1 at any visible tint */
-  .app-tile:has(details[open]) {
-    background-color: var(--ghost);
-    background-image: none;
+  .lead {
+    position: relative;
   }
 
-  .kicker {
+  .head {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: 12px;
+    block-size: 27px;
+  }
+
+  .icon {
+    flex: none;
+    color: var(--accent);
+    shape-rendering: crispEdges;
+  }
+
+  .kind {
     font-family: var(--font-mono);
     font-size: 12px;
     color: var(--muted);
   }
 
-  .name {
-    margin-block-start: 8px;
+  h3 {
+    margin-block-start: 16px;
     font-size: 21px;
     font-weight: 600;
-    line-height: 1.3;
+    line-height: 1.35;
     letter-spacing: -0.01em;
   }
 
+  /* the name's link covers everything above the action row */
+  .name::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--pad-block-start)) calc(-1 * var(--pad-inline)) 0;
+  }
+
+  .name:focus-visible {
+    outline: none;
+  }
+
+  .name:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+  }
+
+  /* Room for the longest tagline — two lines in English, one in Chinese — so
+     action rows line up across a row of tiles, and stay put when one opens. */
   .tagline {
-    max-inline-size: 290px;
+    min-block-size: 45px;
+    margin-block-start: 4px;
     font-size: 15px;
     line-height: 1.5;
     color: var(--muted);
   }
 
-  /* More/Less sits on the links row, at the tile's bottom-right corner */
+  :root:lang(zh-Hans) .tagline {
+    min-block-size: 23px;
+  }
+
+  .actions {
+    position: relative;
+    min-block-size: 44px;
+    margin-block-start: 6px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 16px;
+    /* leave room for the absolutely placed More/Less: 62px at 14px type, and
+       more when the text is enlarged */
+    padding-inline-end: calc(62em / 14);
+  }
+
+  .links a,
   summary {
-    position: absolute;
-    inset-inline-end: 24px;
-    inset-block-end: 20px;
-    z-index: 1;
     display: inline-flex;
     align-items: center;
-    min-block-size: 28px;
+    gap: 4px;
+    min-block-size: 44px;
+  }
+
+  /* links wrap to a new line first; an address too long for a whole line
+     breaks, rather than run under More/Less */
+  .links a {
+    overflow-wrap: anywhere;
+  }
+
+  .links a:hover,
+  summary:hover,
+  .links .primary {
+    color: var(--fg);
+  }
+
+  .links .primary {
+    font-weight: 500;
+  }
+
+  .arrow {
+    color: var(--accent);
+  }
+
+  .links a:focus-visible,
+  summary:focus-visible {
+    outline-offset: 1px;
+    border-radius: 4px;
+  }
+
+  /* More/Less closes the links row; what it opens unfolds below them */
+  summary {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    white-space: nowrap;
     list-style: none;
     cursor: pointer;
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--muted);
+  }
+
+  /* an app with no links has no links row to hold More/Less: keep its place */
+  details:first-child {
+    padding-block-start: 44px;
   }
 
   summary::-webkit-details-marker {
     display: none;
-  }
-
-  summary:hover {
-    color: var(--fg);
   }
 
   details[open] .label-more,
@@ -147,37 +245,32 @@ const links = [
   /* padding, not child margins — margins would collapse out of
      ::details-content and make the height transition jump */
   .disclosure {
-    padding-block-start: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-block: 4px 14px;
   }
 
   .desc {
-    max-inline-size: 680px;
     font-size: 15px;
-    line-height: 1.65;
+    line-height: 1.6;
+    color: var(--fg);
   }
 
   :root:lang(zh-Hans) .desc {
-    line-height: 1.8;
+    line-height: 1.75;
   }
 
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3em 0;
-    list-style: none;
-    margin-block-start: 10px;
-    padding: 0;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  .meta li:not(:last-child)::after {
-    content: "·";
-    margin-inline: 0.7em;
+  .facts {
+    font-size: 13px;
+    line-height: 1.6;
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    .app-tile {
+      transition: background-color 150ms ease;
+    }
+
     details {
       interpolate-size: allow-keywords;
     }
@@ -195,51 +288,20 @@ const links = [
     }
   }
 
-  .foot {
-    margin-block-start: auto;
-    padding-block-start: 8px;
-    /* leave room for the absolutely placed More/Less */
-    padding-inline-end: 5.5rem;
-    min-block-size: 36px;
-  }
-
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 18px;
-    align-items: center;
-    min-block-size: 28px;
-    font-family: var(--font-mono);
-    font-size: 13px;
-  }
-
-  /* the word behind the tile: under everything but the tile's own fill */
-  .ghost {
-    position: absolute;
-    inset-inline-end: 16px;
-    inset-block-end: -14px;
-    z-index: -1;
-    font-family: var(--font-pixel);
-    font-size: 64px;
-    font-weight: 800;
-    line-height: 1;
-    color: var(--ghost);
-    pointer-events: none;
-    user-select: none;
-  }
-
-  /* More/Less and the links sit over the ghost word, so it takes the
-     same capped tint as the dots */
-  .app-tile:hover .ghost {
-    color: color-mix(in srgb, var(--accent) var(--hover-tint), var(--bg));
-  }
-
-  .app-tile:has(details[open]) .ghost {
-    color: var(--line);
-  }
-
-  @media (max-width: 900px) {
+  @media (max-width: 640px) {
     .app-tile {
+      --pad-block-start: 20px;
+      --pad-inline: 0px;
+
+      padding-block-end: 8px;
+    }
+
+    .app-tile:hover {
+      background: none;
+    }
+
+    .tagline,
+    :root:lang(zh-Hans) .tagline {
       min-block-size: 0;
     }
   }

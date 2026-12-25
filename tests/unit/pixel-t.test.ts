@@ -21,7 +21,7 @@ describe("buildPixelT", () => {
       expect(c.x).toBeLessThan(GRID);
       expect(c.y).toBeGreaterThanOrEqual(0);
       expect(c.y).toBeLessThan(GRID);
-      expect([0.86, 0.6, 0.33]).toContain(c.size);
+      expect(["dense", "medium", "sparse"]).toContain(c.size);
     }
   });
 

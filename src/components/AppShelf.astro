@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 
 import { type Locale, ui } from "../i18n/ui";
 import AppTile from "./AppTile.astro";
+import KeepTail from "./KeepTail.astro";
 
 interface Props {
   locale: Locale;
@@ -14,70 +15,61 @@ const t = ui[locale];
 const apps = (await getCollection("apps"))
   .map((entry) => entry.data)
   .sort((a, b) => a.order - b.order);
-const count = String(apps.length).padStart(2, "0");
 ---
 
 <section id="shelf" class="shelf" aria-labelledby="shelf-heading">
   <div class="head">
-    <div class="intro">
-      <h2 id="shelf-heading">{t.shelf.heading}</h2>
-      <p class="lede">{t.shelf.lede}</p>
-    </div>
-    <p class="count">{count} {t.shelf.count}</p>
+    <h2 id="shelf-heading">{t.shelf.heading}</h2>
+    <p class="count">
+      {`${apps.length} ${t.shelf.count}`}<span class="more"
+        >{` · ${t.shelf.more}`}</span
+      >
+    </p>
   </div>
+  <p class="lede"><KeepTail text={t.shelf.lede} locale={locale} /></p>
   {/* role kept: Safari/VoiceOver drop list semantics under list-style:none */}
   <ol role="list">
-    {
-      apps.map((app, index) => (
-        <AppTile app={app} index={index} locale={locale} />
-      ))
-    }
+    {apps.map((app) => <AppTile app={app} locale={locale} />)}
   </ol>
 </section>
 
 <style>
   .shelf {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-    padding-block: 40px 120px;
+    padding-block: 24px 72px;
   }
 
   .head {
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
-    align-items: flex-end;
-    gap: 16px 24px;
-  }
-
-  .intro {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    align-items: baseline;
+    gap: 16px;
   }
 
   h2 {
     font-family: var(--font-pixel);
-    font-size: 64px;
+    font-size: 44px;
     font-weight: 900;
     line-height: 1;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
   }
 
+  /* Doto has no CJK glyphs — the Chinese heading is set in the sans stack */
   :root:lang(zh-Hans) h2 {
     font-family: var(--font-sans);
-    font-weight: 700;
-  }
-
-  .lede {
-    max-inline-size: 520px;
-    color: var(--muted);
+    font-size: 40px;
+    font-weight: 600;
+    letter-spacing: 0;
   }
 
   .count {
-    font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: 14px;
+    color: var(--muted);
+    text-align: end;
+  }
+
+  .lede {
+    margin-block: 12px 24px;
     color: var(--muted);
   }
 
@@ -98,21 +90,34 @@ const count = String(apps.length).padStart(2, "0");
     border-block-end: 1px solid var(--line);
   }
 
-  @media (max-width: 64rem) {
+  @media (max-width: 960px) {
     ol {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media (max-width: 900px) {
-    h2 {
-      font-size: 44px;
+  /* phones: a plain ruled list, flush with the text above it */
+  @media (max-width: 640px) {
+    .shelf {
+      padding-block: 16px 48px;
     }
-  }
 
-  @media (max-width: 40rem) {
+    h2,
+    :root:lang(zh-Hans) h2 {
+      font-size: 36px;
+    }
+
+    .more {
+      display: none;
+    }
+
     ol {
       grid-template-columns: minmax(0, 1fr);
+      border-inline-start: 0;
+    }
+
+    ol > :global(li) {
+      border-inline-end: 0;
     }
   }
 </style>
